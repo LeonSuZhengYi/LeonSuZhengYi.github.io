@@ -34,3 +34,5 @@ article layout, mathematical rendering, and nested outline as the Stein note.
 Profile and publication status follow the user's supplied information. The September 2026 preprint links to arXiv:2609.06947. The ICML manuscript in the project identifies the official CFG-MP repository, whose README provides arXiv:2601.21892. The ICML news item uses only the year because an acceptance month was not established. No unverified email, CV, Scholar link, or JMLR acceptance claim is included.
 
 Visual structure follows the supplied Yuepeng Yang homepage reference, with original markup, a white background, and a taller portrait.
+
+Typography uses Maple Mono v7.9 (SIL Open Font License 1.1), with locally bundled Chinese subsets from ZeoSeven Fonts (https://fonts.zeoseven.com/items/442/). The license is included in `assets/fonts/maple-mono/LICENSE.txt`. Body tracking is −0.04em and heading tracking is −0.05em.
