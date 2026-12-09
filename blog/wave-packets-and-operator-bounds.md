@@ -9,7 +9,7 @@ slug: wave-packets-and-operator-bounds
 
 *Reading notes on C. Muscalu and W. Schlag, Classical and Multilinear Harmonic Analysis, Vol. II, Chapters 2, 6, and 7.*
 
-In my earlier note, *Singular Integrals and Elliptic Estimates*, a multiplier estimate was the step that turned ellipticity into an estimate for derivatives. Reading Muscalu and Schlag brought me back to the same multiplier with a different question. Suppose we can take it apart, measure the input against a family of wave packets, and synthesize the output from a second family. **Which properties of the two families actually prove the estimate?**
+In my earlier note, [Singular Integrals and Elliptic Estimates](singular-integrals-elliptic-estimates.html), a multiplier estimate was the step that turned ellipticity into an estimate for derivatives. Reading Muscalu and Schlag brought me back to the same multiplier with a different question. Suppose we can take it apart, measure the input against a family of wave packets, and synthesize the output from a second family. **Which properties of the two families actually prove the estimate?**
 
 For a one-dimensional multiplier, the length of a spatial interval already tells us which frequencies to look at. For the bilinear Hilbert transform (BHT), fixing the same length leaves a whole column of possible frequency positions. For Carleson's operator, even knowing the packet does not tell us whether it contributes at $x$. That depends on the value of a function $N(x)$. The formula for a packet coefficient changes very little over these three chapters. What changes is which coefficients can be large together.
 
@@ -24,7 +24,7 @@ $$
 
 Finding the $D_\alpha$ is a representation problem. Proving the uniform estimate is a separate problem, and it can be asked for packets that never came from our original operator.
 
-I want to work through one linear proof in enough detail to see where each part of this geometry enters. At the end we can turn the argument around and recover Stein's sharp dyadic square function from smooth packets. The paraproduct, BHT, and Carleson model theorems below are Muscalu and Schlag's. The linear size–energy proof and the discrete factorization of the sharp square function are my way of working through the connections between the two books.
+I want to work through one linear proof in enough detail to see where each part of this geometry enters. At the end we can turn the argument around and recover Stein's sharp dyadic square function from smooth packets. Section 2 collects the discrete models and states their uniform boundedness theorems. Sections 3 and 4 prove the linear result, beginning with $L^2$ and then treating $L^{1,\infty}$. The paraproduct, BHT, and Carleson model theorems below are Muscalu and Schlag's. The linear size–energy proof and the discrete factorization of the sharp square function are my way of working through the connections between the two books.
 
 ## 1. Taking apart a multiplier
 
@@ -100,16 +100,15 @@ $$
 
 The first line gives uniform spatial *adaptation*. The second gives *lacunarity* across scales. It allows overlap between neighboring annuli, with bounded multiplicity. A low-pass family has only the upper bound $|\xi|\le C'|I|^{-1}$. This small difference determines whether a square sum of coefficients is available.
 
-Here we can let go of $m$. Take any two uniformly adapted lacunary families as above, a finite $\mathcal I\subset\mathcal D$, and scalars $|c_I|\le1$. The estimate we want for fixed adaptation constants is
+### The linear discrete model
+
+Take any two uniformly adapted lacunary families as above, a finite $\mathcal I\subset\mathcal D$, and scalars $|c_I|\le1$. The resulting operator is
 
 $$
-T_{\mathcal I} f=\sum_{I\in\mathcal I}c_I\langle f,\phi_I\rangle\psi_I,
-\qquad
-\sup_{\mathcal I,\,|c_I|\le1}\|T_{\mathcal I}\|_{p\to p}\lesssim_p1,
-\quad 1<p<\infty.
+T_{\mathcal I} f=\sum_{I\in\mathcal I}c_I\langle f,\phi_I\rangle\psi_I .
 $$
 
-In §7 we will take $c_I$ to be signs and use this freedom to estimate a square function.
+The multiplier construction gives one example with $c_I=1$. In §7 we will choose $c_I$ to be signs and use uniform bounds in those signs to estimate a square function.
 
 ## 2. What has to be recorded in the index?
 
@@ -125,34 +124,76 @@ $$
 
 If $\operatorname{supp}\widehat\phi\subset[-1/2,1/2]$, the frequency interval has length $L^{-1}$ and center $\nu$. This gives a Heisenberg box $P=I\times\omega$ of area one. Spatial decay is measured on $I$, and derivative bounds are measured after removing the modulation $e^{2\pi ic_\omega x}$. The box describes one packet. Lacunarity describes the positions of a *family* of such boxes. For example, $\nu=3/(2L)$ puts the frequency interval at $[L^{-1},2L^{-1}]$ at every scale.
 
-### A paraproduct still needs only a spatial interval
+### Paraproducts: low–high, high–low, and high–high
 
-Expand $fg$ by comparing two input scales. In a low–high interaction, $|\xi_1|\ll|\xi_2|\simeq 2^k$ forces $|\xi_1+\xi_2|\simeq 2^k$. Insert an output cutoff equal to one there. Writing $\varphi_k$ for the low-pass kernel, $\psi_k$ for the high-pass kernel, and $\widetilde\psi_k$ for the output kernel gives the low–high paraproduct
-
-$$
-\Pi(f,g)=\sum_k[(f*\varphi_k)(g*\psi_k)]*\widetilde\psi_k.
-$$
-
-Pairing it with $h$ leaves three convolution evaluations at the same point $y$. Sampling $y$ as before now gives $L(L^{-1/2})^3=L^{-1/2}$. After absorbing reflections into the packets, the resulting model is
+Let $\Delta_k$ be the multiplier with symbol $\rho(2^{-k}\xi)$ from §1. Thus $f=\sum_k\Delta_k f$ on Schwartz inputs, with the sums in the product understood by frequency truncation. Choose a fixed large integer $C$ and set $S_{k-C}=\sum_{l<k-C}\Delta_l$. In each label the first letter refers to $f$ and the second to $g$. Splitting the two scale indices gives
 
 $$
-\Pi_\beta^{\mathrm{disc}}(f,g)
-=\sum_I \frac{c_I}{|I|^{1/2}}\,
- \langle f,\phi^1_{I,\beta}\rangle
- \langle g,\phi^2_{I,\beta}\rangle\phi^3_{I,\beta}.
+\begin{aligned}
+\Pi_{LH}(f,g)&=\sum_k (S_{k-C}f)(\Delta_k g),\\
+\Pi_{HL}(f,g)&=\sum_k (\Delta_k f)(S_{k-C}g),\\
+\Pi_{HH}(f,g)&=\sum_{|k-l|\le C}(\Delta_k f)(\Delta_l g),\\
+fg&=\Pi_{LH}(f,g)+\Pi_{HL}(f,g)+\Pi_{HH}(f,g).
+\end{aligned}
 $$
 
-| Interaction | First input | Second input | Output envelope |
-|---|---|---|---|
-| Low–high | Low-pass | Annular | Annular |
-| High–low | Annular | Low-pass | Annular |
-| High–high | Annular | Annular | Low-pass |
+For $LH$ the output lies at $|\xi_1+\xi_2|\simeq 2^k$. With $\varphi_k$ and $\psi_k$ the kernels of $S_{k-C}$ and $\Delta_k$, insert an annular output cutoff with kernel $\widetilde\psi_k$ that acts as the identity there. For $HL$ insert the same cutoff after exchanging inputs. In $HH$, fix an offset $j=l-k$ first. The output lies in $|\xi_1+\xi_2|\lesssim 2^k$, with zero possible, so insert a low-pass cutoff with kernel $\widetilde\varphi_k$ equal to one on that entire frequency range. The three formulas then read
 
-The last row is worth reading literally. Two frequencies near $2^k$ and $-2^k$ can add to zero. Two frequencies of the same sign can still add to a frequency of order $2^k$. A low-pass *envelope* allows both. In each row we have at least two lacunary families. That is exactly how many square functions the trilinear estimate will need.
+$$
+\begin{aligned}
+\Pi_{LH}(f,g)&=\sum_k[(f*\varphi_k)(g*\psi_k)]*\widetilde\psi_k,\\
+\Pi_{HL}(f,g)&=\sum_k[(f*\psi_k)(g*\varphi_k)]*\widetilde\psi_k,\\
+\Pi_{HH}(f,g)&=\sum_{|j|\le C}\sum_k
+ [(f*\psi_k)(g*\psi_{k+j})]*\widetilde\varphi_k .
+\end{aligned}
+$$
+
+At each $k$, all three kernels are used at the same spatial point $y$ in the pairing with $h$. Sample $y$ at $y_{I,\beta}$ as in §1. Each convolution evaluation now contributes $|I|^{-1/2}$ times a packet coefficient, and the sampling measure contributes $|I|$. The three discrete operators are
+
+$$
+\begin{aligned}
+\Pi_{LH,\beta}^{\mathrm{disc}}(f,g)
+ &=\sum_{I\in\mathcal D}\frac{
+   \langle f,\phi_{I,\beta}^{L}\rangle
+   \langle g,\phi_{I,\beta}^{H}\rangle}{|I|^{1/2}}\psi_{I,\beta}^{H},\\
+\Pi_{HL,\beta}^{\mathrm{disc}}(f,g)
+ &=\sum_{I\in\mathcal D}\frac{
+   \langle f,\phi_{I,\beta}^{H}\rangle
+   \langle g,\phi_{I,\beta}^{L}\rangle}{|I|^{1/2}}\psi_{I,\beta}^{H},\\
+\Pi_{HH,\beta}^{\mathrm{disc}}(f,g)
+ &=\sum_{|j|\le C}\sum_{I\in\mathcal D}\frac{
+   \langle f,\phi_{I,\beta}^{H}\rangle
+   \langle g,\phi_{I,\beta}^{H,j}\rangle}{|I|^{1/2}}\psi_{I,\beta}^{L}.
+\end{aligned}
+$$
+
+Here $\phi^L,\phi^H$ are the translated and rescaled analysis packets for $S_{k-C},\Delta_k$, and $\phi^{H,j}$ uses $\Delta_{k+j}$ at $|I|=2^{-k}$. The synthesis packets $\psi^H,\psi^L$ come from $\widetilde\psi_k,\widetilde\varphi_k$. In particular, the offset $j$ ranges over a fixed finite set. Integrating the samples recovers the three continuous operators:
+
+$$
+\begin{aligned}
+\Pi_{LH}(f,g)&=\int_0^1\Pi_{LH,\beta}^{\mathrm{disc}}(f,g)\,d\beta,\\
+\Pi_{HL}(f,g)&=\int_0^1\Pi_{HL,\beta}^{\mathrm{disc}}(f,g)\,d\beta,\\
+\Pi_{HH}(f,g)&=\int_0^1\Pi_{HH,\beta}^{\mathrm{disc}}(f,g)\,d\beta .
+\end{aligned}
+$$
+
+The identities hold first with finitely many frequency scales. The exact discretizations above use unit scalar weights. In all three rows two families are annular. In $HH$ they are the two inputs, even when their frequencies nearly cancel. This accounts for the two square-function slots in the paraproduct theorem.
 
 ### BHT needs a frequency position as well
 
-Up to a constant and a multiple of the product, the bilinear Hilbert transform has symbol $\mathbf1_{\{\xi_1<\xi_2\}}$. Its boundary is the line $\Gamma=\{\xi_1=\xi_2\}$. A Whitney square $Q=Q_1\times Q_2$ in the half-plane has
+With our Fourier convention,
+
+$$
+\begin{aligned}
+\operatorname{BHT}(f,g)(x)
+&=\operatorname{p.v.}\int_{\mathbb R} f(x-t)g(x+t)\,\frac{dt}{t},\\
+\operatorname{p.v.}\int_{\mathbb R}e^{2\pi it(\xi_2-\xi_1)}\frac{dt}{t}
+&=i\pi\,\operatorname{sgn}(\xi_2-\xi_1)
+ =i\pi\big(2\mathbf1_{\{\xi_1<\xi_2\}}-1\big).
+\end{aligned}
+$$
+
+Write $B(f,g)$ for the bilinear multiplier with symbol $\mathbf1_{\{\xi_1<\xi_2\}}$. Its boundary is the line $\Gamma=\{\xi_1=\xi_2\}$. A Whitney square $Q=Q_1\times Q_2$ in the half-plane has
 
 $$
 \operatorname{dist}(Q,\Gamma)\simeq C_0\operatorname{diam}(Q).
@@ -161,7 +202,8 @@ $$
 Translate both inputs by the same frequency. The distance to $\Gamma$ stays fixed while $Q$ moves along the line. This is the degree of freedom that the paraproduct index $I$ cannot see. A local Fourier series separates the input variables on $Q$. Including a third cutoff that equals one on the output frequencies gives terms of the form
 
 $$
-C_{\boldsymbol n,Q}\,
+\mathbf1_{\{\xi_1<\xi_2\}}
+=\sum_{\boldsymbol n\in\mathbb Z^2}C_{\boldsymbol n}\sum_Q
  a_{Q_1,\boldsymbol n}(\xi_1)b_{Q_2,\boldsymbol n}(\xi_2)
  c_{Q_3,\boldsymbol n}(\xi_1+\xi_2).
 $$
@@ -179,7 +221,17 @@ B_{\mathcal P}(f,g)
 \end{aligned}
 $$
 
-The original half-plane multiplier is recovered by spatial averaging and summing the Fourier indices with rapidly decreasing coefficients. The displayed formula has the same three factors as a paraproduct, with $I$ replaced by a tri-tile $P$. The substantial change is that many $P$ may have the same $I_P$. After splitting into sparse rank-one collections, the Whitney geometry links the three frequency coordinates. Group the tri-tiles whose $j$th tiles lie below a common top into a $j$-tree ($P_j\le P_{T,j}$). Going down the tree shrinks the spatial interval and enlarges the frequency interval. The $j$th bands stay near the top reference frequency. In the other two coordinates the bands separate at their respective scales, measured from their top frequencies. **A tree is where the two lacunary families of the paraproduct reappear.**
+More explicitly, the decomposition in Vol. II, (6.7)–(6.14), splits the Whitney collection into finitely many sparse rank-one collections $\mathcal P_\sigma$. For each $\boldsymbol n$ and $\beta$, use the packets of that Fourier term sampled at $y_{I_P,\beta}$ in the displayed model, denoted $B_{\mathcal P_\sigma,\boldsymbol n,\beta}$. With the Fourier coefficients chosen to decay rapidly, the representation is
+
+$$
+\begin{aligned}
+B(f,g)&=\sum_{\boldsymbol n\in\mathbb Z^2}C_{\boldsymbol n}
+        \sum_\sigma\int_0^1 B_{\mathcal P_\sigma,\boldsymbol n,\beta}(f,g)\,d\beta,\\
+\operatorname{BHT}(f,g)&=i\pi\big(2B(f,g)-fg\big).
+\end{aligned}
+$$
+
+The identity can be read in Schwartz pairings with Whitney and packet truncations followed by limits. The model has the same three factors as a paraproduct, with $I$ replaced by a tri-tile $P$. The substantial change is that many $P$ may have the same $I_P$. After splitting into sparse rank-one collections, the Whitney geometry links the three frequency coordinates. Group the tri-tiles whose $j$th tiles lie below a common top into a $j$-tree ($P_j\le P_{T,j}$). Going down the tree shrinks the spatial interval and enlarges the frequency interval. The $j$th bands stay near the top reference frequency. In the other two coordinates the bands separate at their respective scales, measured from their top frequencies. **A tree is where the two lacunary families of the paraproduct reappear.**
 
 ### Carleson needs a selection rule
 
@@ -213,17 +265,124 @@ C_{\mathcal P,N}f(x)
  \psi_{P_1}(x)\mathbf1_{\omega_{P_2}}(N(x)).
 $$
 
-Both packets belong to $P_1$. The other half asks whether the frequency chosen at $x$ belongs to $\omega_{P_2}$. For constant $N$, the active left bands are lacunary relative to that fixed frequency. For variable $N(x)$, the testing coefficient becomes $\langle\psi_{P_1}\mathbf1_{\omega_{P_2}}(N(\cdot)),h\rangle$. This is where density enters the proof.
-
-## 3. The linear estimate begins in two different variables
-
-Return to $T_{\mathcal I}$ and set $a_I=\langle f,\phi_I\rangle$, $b_I=\langle h,\psi_I\rangle$. Its form is $\Lambda(f,h)=\sum_I c_Ia_I\overline{b_I}$. On $L^2$ it suffices to prove the Bessel estimate for either family. By duality we can work on the synthesis side with arbitrary $a_I$. Put $F_k=\sum_{|I|=2^{-k}}a_I\phi_I$. Bounded overlap of the frequency annuli gives
+Both packets belong to $P_1$. The other half asks whether the frequency chosen at $x$ belongs to $\omega_{P_2}$. Inserting the spatial average for each frequency cutoff gives
 
 $$
-\left\|\sum_kF_k\right\|_2^2\lesssim\sum_k\|F_k\|_2^2.
+\begin{aligned}
+C_Nf(x)&=\operatorname{Ave}_{s,\eta}\int_0^1
+ C_{\mathcal P_{s,\eta},N,\beta}f(x)\,d\beta,\\
+\mathcal C f(x)&=\sup_{N\in\mathbb R}|C_N f(x)| .
+\end{aligned}
 $$
 
-There is still a sum inside each $F_k$, and all its members can have the *same* Fourier support. Here we use space. For $I_n=2^{-k}[n,n+1)$, integration of the two spatial tails gives $|\langle\phi_{I_n},\phi_{I_m}\rangle|\lesssim_M(1+|n-m|)^{-M}$. Consequently
+Here $\mathcal P_{s,\eta}$ uses every $\omega$ of $\mathcal D_{s,\eta}$ with spatial intervals $I$ of length $|\omega_l|^{-1}$ in the scaled grid $2^{-s}\mathcal D$. The parameter $\beta$ chooses the spatial sampling point in $I$. The first identity uses truncated sums and the translation mean as in (7.13)–(7.21). In the second line $N$ is a constant cutoff, so the supremum is taken after the average. For a fixed cutoff, the active left bands are lacunary relative to that fixed frequency. For variable $N(x)$, the testing coefficient becomes $\langle\psi_{P_1}\mathbf1_{\omega_{P_2}}(N(\cdot)),h\rangle$. This is where density enters the proof.
+
+### The four discrete models
+
+| Model | Index | Packet factors in the operator | Geometry used in the estimate |
+|---|---|---|---|
+| [Linear multiplier](#the-linear-discrete-model) | Spatial interval $I$ | $\langle f,\phi_I\rangle\,\psi_I$ with weight $c_I$ | Two globally lacunary families |
+| [Paraproduct](#a-paraproduct-still-needs-only-a-spatial-interval) | Spatial interval $I$ | $\langle f,\phi_I^1\rangle\langle g,\phi_I^2\rangle\,\phi_I^3/\sqrt{\lvert I\rvert}$ with weight $c_I$ | $LH$: slots 2, 3 are lacunary. $HL$: 1, 3. $HH$: 1, 2. |
+| [Bilinear Hilbert transform](#bht-needs-a-frequency-position-as-well) | Tri-tile $P=(P_1,P_2,P_3)$ | $\langle f,\phi_{P_1}^1\rangle\langle g,\phi_{P_2}^2\rangle\,\phi_{P_3}^3/\sqrt{\lvert I_P\rvert}$ | Sparse rank-one geometry gives two lacunary slots on a tree |
+| [Carleson](#carleson-needs-a-selection-rule) | Bi-tile $P=P_1\cup P_2$ | $\langle f,\phi_{P_1}\rangle\,\psi_{P_1}(x)\mathbf1_{\omega_{P_2}}(N(x))$ | A fixed frequency grid and a measurable frequency selector |
+
+### Uniform boundedness theorems
+
+All collections below are finite. Fix the constants in the packet adaptation assumptions. For a tile packet these are the spatial decay and derivative bounds of §1 applied after demodulation by the center of its frequency interval, with Fourier support in that interval. The estimates are uniform in the collection and in the admissible packets. Use $\|F\|_{r,\infty}=\sup_{\lambda>0}\lambda|\{|F|>\lambda\}|^{1/r}$.
+
+**Linear model.** Let $\mathcal I\subset\mathcal D$, let both families $\phi_I,\psi_I$ be uniformly adapted and lacunary as in §1, and let $\sup_I|c_I|\le1$. Then
+
+$$
+\begin{aligned}
+\|T_{\mathcal I}f\|_p&\lesssim_p\|f\|_p &&(1<p<\infty),\\
+\|T_{\mathcal I}f\|_{1,\infty}&\lesssim\|f\|_1 .
+\end{aligned}
+$$
+
+Sections 3 and 4 prove this statement.
+
+**Paraproduct** (Vol. II, Theorem 2.3 and §2.11). Let $\mathcal I\subset\mathcal D$, let $\phi_I^1,\phi_I^2,\phi_I^3$ be uniformly adapted, with at least two families lacunary and the third supported in frequencies $|\xi|\lesssim |I|^{-1}$. For $\sup_I|c_I|\le1$ define
+
+$$
+\Pi_{\mathcal I}(f,g)
+=\sum_{I\in\mathcal I}\frac{c_I}{|I|^{1/2}}
+ \langle f,\phi_I^1\rangle\langle g,\phi_I^2\rangle\phi_I^3 .
+$$
+
+For $1<p,q\le\infty$, $1/r=1/p+1/q$, and $1/2<r<\infty$, and also at the stated weak endpoint, we have
+
+$$
+\begin{aligned}
+\|\Pi_{\mathcal I}(f,g)\|_r&\lesssim_{p,q}\|f\|_p\|g\|_q,\\
+\|\Pi_{\mathcal I}(f,g)\|_{1/2,\infty}&\lesssim \|f\|_1\|g\|_1.
+\end{aligned}
+$$
+
+Vol. II, Theorem 2.4 also allows a nonlacunary output $\phi_I^{3,\alpha}$ with decay $|\phi_I^{3,\alpha}(x)|\lesssim |I|^{-1/2}(1+\operatorname{dist}(x,I)/|I|)^{-1-\alpha}$, for $\alpha>0$, in place of the rapidly decaying output in the model. With two lacunary inputs, the strong estimate then holds for $r>1/(1+\alpha)$ in the same input range.
+
+**Bilinear Hilbert transform model** (Vol. II, Theorems 6.5–6.6). Let $\mathcal P$ be a sparse rank-one tri-tile collection in the sense of Definitions 6.2–6.3, with uniformly adapted $L^2$-normalized packets in each slot. Sparsity separates distinct scales and same-scale frequency cubes. Rank one makes each tile determine its tri-tile within the collection. It also controls the other two coordinates when the tiles in one coordinate are comparable, putting the other two bands away from their top reference frequencies when the scales are far apart. Then
+
+$$
+\|B_{\mathcal P}(f,g)\|_r\lesssim_{p,q}\|f\|_p\|g\|_q,
+\qquad 1<p,q\le\infty,\quad
+\frac1r=\frac1p+\frac1q,\quad \frac23<r<\infty.
+$$
+
+The restricted weak estimate used for interpolation has $p>1$ close to $1$, $q<2$ close to $2$, and $2/3<r<1$. For sets $E_1,E_2,E$ of finite positive measure there is $E'\subseteq E$ with $|E'|\ge |E|/2$ such that
+
+$$
+|\langle B_{\mathcal P}(f,g),h\rangle|
+\lesssim_{p,q}|E_1|^{1/p}|E_2|^{1/q}|E|^{1-1/r}
+\quad (|f|\le\mathbf1_{E_1},\ |g|\le\mathbf1_{E_2},\ |h|\le\mathbf1_{E'}).
+$$
+
+**Carleson model** (Vol. II, Theorem 7.2). Let $\mathcal P$ be a collection of bi-tiles of area two made with one fixed frequency grid and its compatible spatial grid. Take two uniformly adapted $L^2$-normalized packets on the left tile $P_1$ of each $P$. Then
+
+$$
+\sup_{N:\,\mathbb R\to\mathbb R\ \mathrm{measurable}}
+ \|C_{\mathcal P,N}f\|_p\lesssim_p\|f\|_p,\qquad 1<p<\infty .
+$$
+
+Taking measurable selections from finite sets of cutoffs and passing to the supremum recovers the maximal estimate for $\mathcal C$.
+
+Minkowski transfers strong bounds through an average in the Banach range. The weak and quasi-Banach arguments use a different calculation. Suppose $E'\subseteq E$, $|E'|\ge |E|/2$, can be chosen uniformly in the averaging parameter $\beta$ and that, for all $|h|\le\mathbf1_{E'}$,
+
+$$
+\sup_\beta |\langle D_\beta(f,g),h\rangle|\le A|E|^{1-1/r}.
+$$
+
+The same estimate holds for $\langle\operatorname{Ave}_\beta D_\beta(f,g),h\rangle$ by integrating the pairings. Testing on level sets yields a weak $L^r$ bound for the average. In the bilinear applications the book uses this argument on restricted-type estimates, then interpolates. The linear proof below chooses $E'$ using only $f$ and $E$, so its weak bound also survives averaging.
+
+## 3. The linear model: $L^2$ estimate
+
+### Almost orthogonality of the packets
+
+For either lacunary family in the linear model we want the synthesis and Bessel estimates
+
+$$
+\boxed{\left\|\sum_{I\in\mathcal I} a_I\phi_I\right\|_2^2
+ \lesssim \sum_{I\in\mathcal I}|a_I|^2,\qquad
+ \sum_{I\in\mathcal I}|\langle f,\phi_I\rangle|^2\lesssim\|f\|_2^2.}
+$$
+
+The inequalities are dual. In the synthesis estimate $a_I$ are arbitrary scalars. Put $F_k=\sum_{|I|=2^{-k}}a_I\phi_I$. At each frequency, only a bounded number of $\widehat F_k$ can be nonzero. By Plancherel and pointwise Cauchy–Schwarz,
+
+$$
+\left\|\sum_kF_k\right\|_2^2
+ =\int\left|\sum_k\widehat F_k(\xi)\right|^2\,d\xi
+ \lesssim \sum_k\int|\widehat F_k(\xi)|^2\,d\xi
+ =\sum_k\|F_k\|_2^2.
+$$
+
+The packets inside $F_k$ can have the *same* Fourier support. For $I_n=L[n,n+1)$, $L=2^{-k}$, substitute $x=Ly$ into the two spatial decay bounds:
+
+$$
+|\langle\phi_{I_n},\phi_{I_m}\rangle|
+ \lesssim_M\int_\mathbb R(1+|y-n|)^{-M}(1+|y-m|)^{-M}\,dy
+ \lesssim_M (1+|n-m|)^{-M},\qquad M>1.
+$$
+
+At least one distance in the integral is at least $|n-m|/2$, so that factor can be bounded by $O((1+|n-m|)^{-M})$ while the other is integrated. Applying Cauchy–Schwarz to the shifted coefficient sum gives
 
 $$
 \|F_k\|_2^2
@@ -232,12 +391,38 @@ $$
 \lesssim\sum_n|a_{I_n}|^2,\qquad M>1.
 $$
 
-The first estimate separates *scales in frequency*. The second separates *positions in space*. Together they give
+The Fourier supports separate *scales*. Within each scale the Gram matrix separates *positions*, which can all share the same frequency band. Adding the two estimates gives the synthesis inequality and hence Bessel for both families. With $a_I=\langle f,\phi_I\rangle$ and $b_I=\langle h,\psi_I\rangle$ we obtain
 
 $$
-\sum_I|\langle f,\phi_I\rangle|^2\lesssim\|f\|_2^2,
-\qquad |\Lambda(f,h)|\lesssim\|f\|_2\|h\|_2.
+\begin{aligned}
+|\Lambda(f,h)|
+ &=\left|\langle T_{\mathcal I}f,h\rangle\right|
+ =\left|\sum_I c_Ia_I\overline{b_I}\right|\\
+ &\le \left(\sum_I|a_I|^2\right)^{1/2}
+       \left(\sum_I|b_I|^2\right)^{1/2}
+ \lesssim\|f\|_2\|h\|_2 .
+\end{aligned}
 $$
+
+## 4. The linear model: $L^1\to L^{1,\infty}$ estimate
+
+We want the uniform endpoint estimate
+
+$$
+\boxed{\|T_{\mathcal I} f\|_{1,\infty}\lesssim\|f\|_1 .}
+$$
+
+Write $m=|E|$ for any testing set of finite positive measure. It suffices to choose a major subset $E'\subseteq E$, $|E'|\ge m/2$, for which
+
+$$
+\sup_{|h|\le\mathbf1_{E'}}
+ \left|\sum_{I\in\mathcal I}c_Ia_I\overline{b_I}\right|
+ \lesssim\|f\|_1 .
+$$
+
+Indeed, on $E\subseteq\{|T_{\mathcal I}f|>\lambda\}$ choose $h$ to match the phase of $T_{\mathcal I}f$ on $E'$. The pairing is at least $\lambda m/2$. We will choose $E'$ where $Mf$ is controlled. Packets centered in the discarded region still contribute through their tails. To quantify this, we first prove a localized weak square-function estimate, convert it into a bound for the coefficient form, and then sum by distance to the good set.
+
+### Weak $(1,1)$ for the discrete square function
 
 To see where the coefficient mass sits, distribute $|a_I|^2$ uniformly over $I$ and take a square root.
 
@@ -261,7 +446,9 @@ $$
 
 Here $J$ has center $c_J$, $b_J$ has integral zero, and $\sum_J\|b_J\|_1\lesssim\|f\|_1$. For the first line, the intervals are far from $J$, and the sum of their tails starts at distance $\gtrsim |J|/L$ in units of $L$. For the second, subtract $\phi_I(c_J)$ inside the pairing. The zero integral of $b_J$ allows the subtraction, and the derivative of the packet supplies $L^{-1}$. Both scale sums are geometric. Thus $\int_{(5J)^c}Q_\phi b_J\lesssim\|b_J\|_1$, and Chebyshev's inequality gives $\|Q_\phi f\|_{1,\infty}\lesssim\|f\|_1$.
 
-A localized version will do more work than the global estimate. Write $Q_{I_0}f$ for the same square function restricted to $I\subseteq I_0$, and put $w_{I_0,M}(y)=(1+\operatorname{dist}(y,I_0)/|I_0|)^{-M}$. Then
+### Localized weak square-function estimate
+
+The global estimate has the following weighted local version (Vol. II, Lemma 2.13). Write $Q_{I_0}f$ for the same square function restricted to $I\subseteq I_0$, and put $w_{I_0,M}(y)=(1+\operatorname{dist}(y,I_0)/|I_0|)^{-M}$. Then
 
 $$
 \|Q_{I_0}f\|_{1,\infty}\lesssim_M\int |f(y)|w_{I_0,M}(y)\,dy.
@@ -277,11 +464,7 @@ $$
 
 Integrate against $|f|$ to control the far part even in $L^1$. The exponent $M$ is worth keeping. Bounding the weighted average immediately by $\inf_{I_0}Mf$ would discard the distance information needed at the endpoint.
 
-## 4. Size, energy, and the exceptional set
-
-What goes wrong if we apply Cauchy–Schwarz to $\Lambda(f,h)$ with only $f\in L^1$? Its coefficients can concentrate on intervals where the local average of $|f|$ is arbitrarily large. There are two things to measure about such intervals. How large is their local intensity? At a given intensity, how much space can their union occupy?
-
-### A calculation for arbitrary coefficients
+### Size and energy of a coefficient family
 
 For a subcollection $\mathcal K\subseteq\mathcal I$ and $I_0\in\mathcal K$ define
 
@@ -344,7 +527,9 @@ $$
 |\Lambda(f,h)|\lesssim (S_aE_aS_bE_b)^{1/2}.
 $$
 
-For $a_I=\langle f,\phi_I\rangle$, §3 identifies both quantities. For $M>1$, summation over spatial shells gives
+### From coefficient bounds to bounds in terms of the input
+
+For $a_I=\langle f,\phi_I\rangle$, the localized estimate controls the size while the maximal function controls the energy. For $M>1$, averaging over successive spatial dilations gives
 
 $$
 A_{\mathcal I}(I_0)\lesssim_M
@@ -355,13 +540,15 @@ $$
 
 ### Why distance from the good set appears
 
-Normalize $\|f\|_1=1$. To prove weak $(1,1)$, it suffices, for every set $E$ of finite positive measure $m$, to find $E'\subseteq E$ of measure at least $m/2$ such that $|\langle T_{\mathcal I}f,h\rangle|\lesssim1$ for all $|h|\le\mathbf1_{E'}$. Indeed, testing on a level set of $|T_{\mathcal I}f|$ and choosing the phase of $h$ gives $\lambda m/2\lesssim1$. Take
+Normalize $\|f\|_1=1$. Given $E$ with $m=|E|$, choose
 
 $$
 \Omega=\{Mf>C/m\},\qquad E'=E\setminus\Omega .
 $$
 
-The maximal theorem pays for the discarded set. We still have to estimate **all** intervals, including those deep inside $\Omega$. Sort them by relative distance,
+The maximal theorem gives $|\Omega|\lesssim m/C$, so for a fixed large $C$ we have $|E'|\ge m/2$. Fix any $|h|\le\mathbf1_{E'}$.
+
+The test function vanishes on $\Omega$, but packets supported mainly there can reach $E'$ through their spatial tails. Sort all intervals by their relative distance to $\Omega^c$:
 
 $$
 \mathcal I_d=\left\{I:\ 2^d\le 1+
@@ -369,17 +556,51 @@ $$
 \qquad d\ge0.
 $$
 
-For $I\in\mathcal I_d$ a point of $\Omega^c$ lies within $O(2^d|I|)$ of $I$. Enlarge $2^jI$ to an interval containing that point. The maximal bound there gives $\int_{2^jI}|f|\lesssim (2^j+2^d)|I|/m$. Summing the weighted shells yields $S_a(\mathcal I_d)\lesssim 2^d/m$. For $h$ the distance works in the opposite direction. Its support is in $\Omega^c$, so integrating the tail of $w_{I,M}$ gives $S_b(\mathcal I_d)\lesssim_N 2^{-Nd}$ for any fixed $N$, by taking $M>N+1$. The two energies cost at most $1$ and $m$. Hence
+**Input size.** For $I\in\mathcal I_d$ there is a point of $\Omega^c$ within $O(2^d|I|)$ of $I$. Enlarge each $2^jI$ to an interval containing that point. With $j$ indexing spatial dilations and $M>1$,
 
 $$
-|\Lambda_{\mathcal I_d}(f,h)|
-\lesssim\left(\frac{2^d}{m}\cdot1\cdot2^{-Nd}\cdot m\right)^{1/2}
-=2^{-(N-1)d/2}.
+\begin{aligned}
+\int_{2^j I}|f| &\lesssim (2^j+2^d)|I|/m,\\
+\frac{1}{|I|}\int|f|\,w_{I,M}
+ &\lesssim_M \frac1m\sum_{j\ge0}2^{-jM}(2^j+2^d)
+ \lesssim_M 2^d/m,\\
+S_a(\mathcal I_d)&\lesssim 2^d/m.
+\end{aligned}
+$$
+
+**Testing size.** Now use that $h$ is supported in $\Omega^c$. For $d\ge1$ every such point has distance at least $(2^d-1)|I|$ from $I$. Taking $M>N+1$ gives
+
+$$
+\frac{1}{|I|}\int|h|\,w_{I,M}
+\lesssim \int_{2^d-1}^\infty(1+t)^{-M}\,dt
+\lesssim 2^{-Nd},
+\qquad S_b(\mathcal I_d)\lesssim_N 2^{-Nd}.
+$$
+
+At $d=0$ use $\|h\|_\infty\le1$. The energy estimates have no distance loss: $E_a(\mathcal I_d)\lesssim1$ and $E_b(\mathcal I_d)\lesssim m$. Thus for any $N>1$,
+
+$$
+\begin{aligned}
+\sum_{I\in\mathcal I_d}|c_I a_I\overline{b_I}|
+&\lesssim\left(\frac{2^d}{m}\cdot1\cdot2^{-Nd}\cdot m\right)^{1/2}
+=2^{-(N-1)d/2},\\
+|\Lambda(f,h)|&\lesssim_N\sum_{d\ge0}2^{-(N-1)d/2}
+\lesssim_N 1.
+\end{aligned}
 $$
 
 This is the part of the endpoint proof I find easiest to remember. A packet deep inside the bad set can see a large concentration of the input. To be tested, the same packet has to reach all the way back to $E'$. Its spatial tail pays for the concentration. The stopping levels $n$ measured coefficient intensity. The layers $d$ measure an actual distance in $\mathbb R$.
 
-Sum in $d$, interpolate weak $(1,1)$ with the $L^2$ bound, and apply duality to the adjoint, which exchanges $\phi_I$ and $\psi_I$ and conjugates $c_I$. This proves the linear estimate for every $1<p<\infty$. Averaging in $\beta$ now recovers the Mikhlin bound from §1 by Minkowski. At the weak endpoint the same $E'$ works for every $\beta$, so we may average the *pairings*. This distinction matters even more for bilinear operators with output exponent below one.
+### Interpolation, duality, and the original multiplier
+
+Major-subset testing now proves the weak $(1,1)$ estimate. Marcinkiewicz interpolation with §3 gives $1<p\le2$. The adjoint belongs to the same model,
+
+$$
+T_{\mathcal I}^{*}h=\sum_{I\in\mathcal I}\overline{c_I}
+  \langle h,\psi_I\rangle\phi_I .
+$$
+
+Applying the estimate to $T_{\mathcal I}^*$ at $p'=p/(p-1)$ gives $2<p<\infty$. Averaging in $\beta$ now recovers the Mikhlin bound from §1 by Minkowski. At the weak endpoint the same $E'$ works for every $\beta$, so we may average the *pairings*. This distinction matters even more for bilinear operators with output exponent below one.
 
 There is a shorter way to the strong bound once the full discrete square-function theorem is known. Insert $|I|^{-1}\int\mathbf1_I=1$ in the form and apply Cauchy–Schwarz at each $x$.
 
@@ -458,35 +679,19 @@ $$
 
 The factor $m^{-1}$ is exactly the major-subset test for weak $L^{1/2}$, since on a level set of height $\lambda$, $\lambda m/2\lesssim m^{-1}$. For BHT the corresponding restricted input energies are bounded by $|E_j|^{1/2}$. With $|E_3|=1$, the factors for the first two sets become $|E_j|^{\theta_j+(1-\theta_j)/2}$. Their exponents sum to $(3-\theta_3)/2$, approaching $3/2$ as $\theta_3\downarrow0$. This is where the $2/3$ boundary becomes visible in this argument. Recovering the strong range also uses the adjoints and restricted-type interpolation.
 
-In particular, with $1<p,q\le\infty$, $1/r=1/p+1/q$ and $r<\infty$, the model theorems give
-
-$$
-\begin{aligned}
-\|\Pi_\beta^{\mathrm{disc}}(f,g)\|_r&\lesssim_{p,q}\|f\|_p\|g\|_q
- &&(r>1/2),\\
-\|B_{\mathcal P}(f,g)\|_r&\lesssim_{p,q}\|f\|_p\|g\|_q
- &&(r>2/3),\\
-\|C_{\mathcal P,N}f\|_p&\lesssim_p\|f\|_p
- &&(1<p<\infty).
-\end{aligned}
-$$
-
-In the last line the constant is uniform in the measurable selector. Thus the passage from intervals to tri-tiles or bi-tiles really does change the theorem one has to prove. The common algebraic form tells us where to look for the estimate. The geometry determines whether it holds.
+The same local Hölder step leads to three different packing estimates. Those packing estimates explain why Theorems 6.6 and 7.2 need different geometric assumptions from the paraproduct theorem in §2.
 
 ## 6. Two things one can do with a paraproduct
 
 ### Put a fractional derivative on a product
 
-Let $D^s$ have symbol $|\xi|^s$, $s>0$, and write $\Delta_k$ for a smooth annular piece. Splitting the double sum in $fg$ gives
+Let $D^s$ have symbol $|\xi|^s$, $s>0$. Apply it to the three explicit terms from §2:
 
 $$
-fg=\sum_k S_{k-C}f\,\Delta_kg
- +\sum_k\Delta_k f\,S_{k-C}g
- +\sum_{|k-l|\le C}\Delta_k f\,\Delta_l g,
-\qquad S_{k-C}=\sum_{l<k-C}\Delta_l ,
+D^s(fg)=D^s\Pi_{LH}(f,g)+D^s\Pi_{HL}(f,g)+D^s\Pi_{HH}(f,g).
 $$
 
-using a partition of unity for this decomposition. In low–high, $|\xi_1+\xi_2|\simeq|\xi_2|\simeq 2^k$. To move the derivative to $g$, write
+In low–high, $|\xi_1+\xi_2|\simeq|\xi_2|\simeq 2^k$. To move the derivative to $g$, write
 
 $$
 |\xi_1+\xi_2|^s
@@ -494,7 +699,12 @@ $$
   \big(2^{ks}|\xi_2|^{-s}\big)|\xi_2|^s .
 $$
 
-The first parenthesis modifies the output cutoff and the second modifies a high-input cutoff. Both are smooth on their rescaled supports. Thus $D^s\Pi_{LH}(f,g)=\widetilde\Pi_{LH}(f,D^sg)$ with a paraproduct of the same class. High–low exchanges the input roles.
+The first parenthesis modifies the output cutoff and the second modifies a high-input cutoff. Both are smooth on their rescaled supports. Moving the derivative onto a high-frequency input gives
+
+$$
+D^s\Pi_{LH}(f,g)=\widetilde\Pi_{LH}(f,D^sg),\qquad
+D^s\Pi_{HL}(f,g)=\widetilde\Pi_{HL}(D^sf,g).
+$$
 
 In high–high, the output frequency $\zeta=\xi_1+\xi_2$ can vanish. The rescaled output symbol is now $|\zeta|^s\widetilde\varphi(\zeta)$ at unit scale. Split its neighborhood of zero into annuli $|\zeta|\simeq2^j$, $j\le0$. For $M>1+s$, their kernels satisfy
 
@@ -503,7 +713,15 @@ $$
  \lesssim_s (1+|x|)^{-1-s}.
 $$
 
-For $|x|>1$, split at $2^j|x|=1$. Below it we sum $2^{j(1+s)}$, and above it we sum $|x|^{-M}2^{j(1+s-M)}$. Both sums have size $O(|x|^{-1-s})$. We are left with a paraproduct whose two input families are lacunary and whose output packet may have only $1+s$ powers of decay. The slowly decaying model theorem (Vol. II, Theorem 2.4) gives the additional sufficient condition $r>1/(1+s)$. In its shell proof the allowable loss is $2^{\beta k}$ with $\beta>\max(0,1/r-1)$ arbitrarily close to that threshold. The output decay pays for the loss when $\beta<s$. Combining the three interactions yields
+For $|x|>1$, split at $2^j|x|=1$. Below it we sum $2^{j(1+s)}$, and above it we sum $|x|^{-M}2^{j(1+s-M)}$. Both sums have size $O(|x|^{-1-s})$. For each offset $j$ of $HH$ we can move $D^s$ onto $f$, using
+
+$$
+|\xi_1+\xi_2|^s
+=\big(2^{-ks}|\xi_1+\xi_2|^s\big)
+ \big(2^{ks}|\xi_1|^{-s}\big)|\xi_1|^s .
+$$
+
+The factor in $\xi_1$ is smooth on the high-frequency input support. The modified output kernel is the kernel just estimated. Consequently $D^s\Pi_{HH}(f,g)=\widetilde\Pi_{HH}(D^sf,g)$ with two lacunary input families and an output packet with $1+s$ powers of decay. The slowly decaying model theorem (Vol. II, Theorem 2.4) gives the additional sufficient condition $r>1/(1+s)$. In its shell proof the allowable loss is $2^{\beta k}$ with $\beta>\max(0,1/r-1)$ arbitrarily close to that threshold. The output decay pays for the loss when $\beta<s$. Combining the three interactions yields
 
 $$
 \|D^s(fg)\|_r\lesssim
@@ -574,7 +792,7 @@ $$
 \lesssim_p \|(\Delta_kf)_k\|_{L^p(\ell^2)}\|h\|_{p'} .
 $$
 
-Truncation and density give $\|(\Delta_kf)_k\|_{L^p(\ell^2)}\simeq_p\|f\|_p$ for $1<p<\infty$. Notice which square function we proved first. The integral of $Q_\phi f(x)^2$ from §3 is literally the sum of the squared packet coefficients. The present square function has convolutions $\Delta_k f(x)$ in its coordinates. The signed-sum argument is the bridge between them.
+Truncation and density give $\|(\Delta_kf)_k\|_{L^p(\ell^2)}\simeq_p\|f\|_p$ for $1<p<\infty$. Notice which square function we proved first. The integral of $Q_\phi f(x)^2$ from §4 is literally the sum of the squared packet coefficients. The present square function has convolutions $\Delta_k f(x)$ in its coordinates. The signed-sum argument is the bridge between them.
 
 In Vol. I, §§8.1–8.2, the same bridge starts from a kernel estimate. In one dimension, let $K_N=\sum_{|k|\le N}\check m_k$. Differentiating the kernels and summing on the two sides of $2^k|x|=1$ gives
 
@@ -596,7 +814,7 @@ $$
 =e^{2\pi ic_Jx}\frac{\sin(\pi|J|x)}{\pi x}.
 $$
 
-Sampling this kernel still gives an exact representation. Its $1/|x|$ tail, however, leaves us with $M'=1$ in the summation $\sum_{k\ge0}2^{-k(M'-1)}$ from §3. This identifies a specific step of the smooth-packet proof that breaks.
+Sampling this kernel still gives an exact representation. Its $1/|x|$ tail, however, leaves us with $M'=1$ in the summation $\sum_{k\ge0}2^{-k(M'-1)}$ from §4. This identifies a specific step of the smooth-packet proof that breaks.
 
 Stein's way around the difficulty is to insert a smooth cutoff *before* the sharp projection. Let $\rho_J$ be a real smooth annular cutoff equal to one on $J$, chosen by rescaling fixed cutoffs for the two signs. Write $\widetilde P_J f=(\rho_J^2\widehat f)^\vee$. Since $\mathbf1_J\rho_J^2=\mathbf1_J$,
 
@@ -606,8 +824,17 @@ $$
 \mathcal P\big((g_J)_J\big)=(P_Jg_J)_J .
 $$
 
-The smooth factor has the representation $\mathcal S=\int_0^1\mathcal S_\beta\,d\beta$ with coordinates
-$D_{J,\beta}f=\sum_{|I|=|J|^{-1}}\langle f,\phi_{J,I,\beta}\rangle\phi_{J,I,\beta}$.
+The smooth factor also has a packet average:
+
+$$
+\begin{aligned}
+\mathcal S f&=\int_0^1\mathcal S_\beta f\,d\beta,
+ &\mathcal S_\beta f&=(D_{J,\beta}f)_J,\\
+D_{J,\beta}f&=\sum_{|I|=|J|^{-1}}
+  \langle f,\phi_{J,I,\beta}\rangle\phi_{J,I,\beta}.
+\end{aligned}
+$$
+
 The choice $\rho_J^2$ lets us use the same packet twice. The signed-sum argument works separately on the positive and negative bands, giving a uniform $L^p\to L^p(\ell^2)$ estimate for $\mathcal S_\beta$. Only the upper estimate is needed here.
 
 For the sharp factor, let $R_c$ have symbol $\mathbf1_{(-\infty,c)}$ and let $M_cf(x)=e^{2\pi icx}f(x)$. Up to immaterial endpoints,
