@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>From Multipliers to Trees: A Wave-Packet View of Operator Bounds | Zhengyi Su</title>
-  <meta name="description" content="An exact discretization of a Fourier multiplier leads to size and energy, the geometry of BHT and Carleson, and a return to sharp Littlewood–Paley theory.">
+  <title>On Wave Packet Representations of Operators | Zhengyi Su</title>
+  <meta name="description" content="Wave packet models for multipliers, paraproducts, BHT, and Carleson, with proofs of the linear bounds and the smooth and sharp Littlewood–Paley estimates.">
   <link rel="stylesheet" href="../styles.css?v=20261027-c2">
   <style>
     .post-body .math-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
@@ -35,8 +35,8 @@
     <article>
       <header class="post-header">
         <a class="back-link" href="../blog.html">← Blog</a>
-        <h1>From Multipliers to Trees: A Wave-Packet View of Operator Bounds</h1>
-        <p class="post-subtitle">From a multiplier calculation to size and energy, BHT, Carleson, and sharp Littlewood–Paley theory.</p>
+        <h1>On Wave Packet Representations of Operators</h1>
+        <p class="post-subtitle">Discrete models and their <span class="math-inline">\(L^p\)</span> bounds, with applications to Littlewood–Paley theory.</p>
         <time datetime="2026-12-09">December 9, 2026</time>
       </header>
       <div class="post-body">
@@ -660,50 +660,86 @@ M_k(u,v)=\sum_{\boldsymbol n\in\mathbb Z^2}
 =-\frac{\xi_i\eta_j}{|\xi|^2+|\eta|^2}.
 \]</div>
 <p>Away from <span class="math-inline">\((\xi,\eta)=(0,0)\)</span> this is smooth and homogeneous of degree zero. Every derivative of order <span class="math-inline">\(|\alpha|\)</span> is homogeneous of degree <span class="math-inline">\(-|\alpha|\)</span>, so the higher-dimensional Coifman–Meyer estimate applies directly.</p>
-<h2 id="coming-back-to-littlewoodpaley">7. Coming back to Littlewood–Paley</h2>
-<p>Choose a smooth annular <span class="math-inline">\(\rho\)</span> with <span class="math-inline">\(\sum_k|\rho(2^{-k}\xi)|^2=1\)</span> for <span class="math-inline">\(\xi\ne0\)</span>, and now take <span class="math-inline">\(\Delta_k f=(\rho(2^{-k}\cdot)\widehat f)^\vee\)</span>. The calculation in §1 at a single scale says</p>
+<h2 id="coming-back-to-littlewoodpaley">7. Smooth and sharp Littlewood–Paley decompositions</h2>
+<p>We now use the linear model in reverse. In §1 a Fourier multiplier produced a family of discrete operators. Here uniform bounds for those operators give bounds for an entire square function. The proof for smooth cutoffs uses random signs. To handle sharp cutoffs we will first change the representation.</p>
+<h3 id="smooth-littlewoodpaley-decomposition">7.1 Smooth Littlewood–Paley decomposition</h3>
+<p>Choose a smooth annular cutoff <span class="math-inline">\(\rho\)</span> with <span class="math-inline">\(\sum_k|\rho(2^{-k}\xi)|^2=1\)</span> for <span class="math-inline">\(\xi\ne0\)</span>. In this section set</p>
+<div class="math-display">\[
+\Delta_k f=(\rho(2^{-k}\cdot)\widehat f)^\vee,\qquad
+\boxed{\left\|\left(\sum_k|\Delta_k f|^2\right)^{1/2}\right\|_p
+ \simeq_p\|f\|_p,\quad 1&lt;p&lt;\infty.}
+\]</div>
+<p><strong>Upper bound by randomizing the scale.</strong> At just one scale, the sampling identity of §1 gives</p>
 <div class="math-display operator-formula">\[
-\Delta_k f=\int_0^1 D_{k,\beta}f\,d\beta,\qquad
-D_{k,\beta}f=\sum_{|I|=2^{-k}}\langle f,\phi_{I,\beta}\rangle\psi_{I,\beta}.
+\begin{aligned}
+\Delta_k f&amp;=\int_0^1 D_{k,\beta}f\,d\beta,\\
+D_{k,\beta}f&amp;=\sum_{|I|=2^{-k}}
+ \langle f,\phi_{I,\beta}\rangle\psi_{I,\beta}.
+\end{aligned}
 \]</div>
-<p>For finitely many scales and any signs <span class="math-inline">\(\varepsilon_k\)</span>, the sum <span class="math-inline">\(\sum_k\varepsilon_kD_{k,\beta}\)</span> is already our linear model. Simply take <span class="math-inline">\(c_I=\varepsilon_k\)</span> when <span class="math-inline">\(|I|=2^{-k}\)</span>. For independent Rademacher signs, Khintchine’s inequality therefore gives</p>
-<div class="math-display">\[
-\left\|(D_{k,\beta}f)_k\right\|_{L^p(\ell^2)}^p
-\simeq_p \mathbb E_\varepsilon
- \left\|\sum_k\varepsilon_kD_{k,\beta}f\right\|_p^p
-\lesssim_p\|f\|_p^p.
+<p>Both packet families are uniformly adapted and lacunary because the two rescaled cutoffs in the factorization are smooth and annular. For a finite set of scales and signs <span class="math-inline">\(\varepsilon_k\in\{-1,1\}\)</span>, the whole sum is one instance of the model from §2:</p>
+<div class="math-display operator-formula">\[
+\sum_k\varepsilon_k D_{k,\beta} f
+ =\sum_I c_I\langle f,\phi_{I,\beta}\rangle\psi_{I,\beta},
+\qquad c_I=\varepsilon_k\quad\text{if }|I|=2^{-k}.
 \]</div>
-<p>Average in <span class="math-inline">\(\beta\)</span> to get the upper bound for <span class="math-inline">\((\Delta_k f)_k\)</span>. The reverse bound costs no new operator estimate. The partition gives <span class="math-inline">\(\sum_k\Delta_k^*\Delta_k=\mathrm{Id}\)</span> on <span class="math-inline">\(L^2\)</span>, and hence</p>
+<p>Thus its <span class="math-inline">\(L^p\)</span> bound is uniform in the signs, the number of scales, and <span class="math-inline">\(\beta\)</span>. Taking independent Rademacher signs, applying Khintchine pointwise, and then averaging the vector in <span class="math-inline">\(\beta\)</span> gives</p>
 <div class="math-display">\[
+\begin{aligned}
+\|(D_{k,\beta}f)_k\|_{L^p(\ell^2)}^p
+&amp;\simeq_p
+ \mathbb E_\varepsilon\left\|\sum_k\varepsilon_k D_{k,\beta}f\right\|_p^p
+ \lesssim_p\|f\|_p^p,\\
+\|(\Delta_k f)_k\|_{L^p(\ell^2)}
+&amp;\le\int_0^1\|(D_{k,\beta}f)_k\|_{L^p(\ell^2)}\,d\beta
+ \lesssim_p\|f\|_p .
+\end{aligned}
+\]</div>
+<p>The estimates can first be proved with finite packet sums and then passed to the full sums using Bessel convergence on <span class="math-inline">\(L^2\)</span> and the uniform <span class="math-inline">\(L^p\)</span> bounds. The finite scale estimates pass to the full square function by monotone convergence.</p>
+<p><strong>Lower bound by reproducing the pairing.</strong> The squared partition gives <span class="math-inline">\(\sum_k\Delta_k^*\Delta_k=\mathrm{Id}\)</span> on <span class="math-inline">\(L^2\)</span>. Apply Cauchy–Schwarz in the scale index and the upper bound at the dual exponent:</p>
+<div class="math-display">\[
+\begin{aligned}
 |\langle f,h\rangle|
-=\left|\sum_k\langle\Delta_kf,\Delta_kh\rangle\right|
-\le\|(\Delta_kf)_k\|_{L^p(\ell^2)}
-   \|(\Delta_kh)_k\|_{L^{p&#39;}(\ell^2)}
-\lesssim_p \|(\Delta_kf)_k\|_{L^p(\ell^2)}\|h\|_{p&#39;} .
+ &amp;=\left|\sum_k\langle\Delta_k f,\Delta_k h\rangle\right|\\
+ &amp;\le\|(\Delta_k f)_k\|_{L^p(\ell^2)}
+       \|(\Delta_k h)_k\|_{L^{p&#39;}(\ell^2)}
+ \lesssim_p\|(\Delta_k f)_k\|_{L^p(\ell^2)}\,\|h\|_{p&#39;}.
+\end{aligned}
 \]</div>
-<p>Truncation and density give <span class="math-inline">\(\|(\Delta_kf)_k\|_{L^p(\ell^2)}\simeq_p\|f\|_p\)</span> for <span class="math-inline">\(1&lt;p&lt;\infty\)</span>. Notice which square function we proved first. The integral of <span class="math-inline">\(Q_\phi f(x)^2\)</span> from §4 is literally the sum of the squared packet coefficients. The present square function has convolutions <span class="math-inline">\(\Delta_k f(x)\)</span> in its coordinates. The signed-sum argument is the bridge between them.</p>
-<p>In Vol. I, §§8.1–8.2, the same bridge starts from a kernel estimate. In one dimension, let <span class="math-inline">\(K_N=\sum_{|k|\le N}\check m_k\)</span>. Differentiating the kernels and summing on the two sides of <span class="math-inline">\(2^k|x|=1\)</span> gives</p>
+<p>Duality and density give the claimed equivalence. The square function <span class="math-inline">\(Q_\phi f\)</span> in §4 measured the analysis coefficients <span class="math-inline">\(\langle f,\phi_I\rangle\)</span>. Here <span class="math-inline">\(\Delta_k f\)</span> is an operator output at scale <span class="math-inline">\(k\)</span>. To bound this second square function we used the synthesis packets and bounded the entire sum of scale operators with arbitrary signs.</p>
+<h3 id="a-sharp-interval-is-the-difference-of-two-translated-half-lines">7.2 Sharp Littlewood–Paley decomposition</h3>
+<p>Let <span class="math-inline">\(J\)</span> run over the half-open dyadic bands <span class="math-inline">\(J_k^+=[2^k,2^{k+1})\)</span> and <span class="math-inline">\(J_k^-=[-2^{k+1},-2^k)\)</span>. Put <span class="math-inline">\(P_J f=(\mathbf1_J\widehat f)^\vee\)</span> and <span class="math-inline">\(\mathcal Lf=(P_J f)_J\)</span>. The goal is</p>
 <div class="math-display">\[
-|\partial_x^r K_N(x)|\lesssim
-\sum_k2^{k(1+r)}(1+2^k|x|)^{-M}
-\lesssim |x|^{-1-r},\qquad r=0,1,\quad M&gt;1+r .
+\boxed{\|\mathcal L f\|_{L^p(\ell^2)}
+=\left\|\left(\sum_J|P_J f|^2\right)^{1/2}\right\|_p
+\simeq_p\|f\|_p,\quad 1&lt;p&lt;\infty.}
 \]</div>
-<p>Combine this with Plancherel and apply Calderón–Zygmund theory. For the square function, the randomized symbol <span class="math-inline">\(\sum_{|k|\le N}\varepsilon_k\rho(2^{-k}\xi)\)</span> satisfies the same multiplier conditions uniformly in the signs. In the packet proof we put those signs directly on the coefficients. Khintchine and the recovery calculation are shared by both proofs.</p>
-<h3 id="a-sharp-interval-is-the-difference-of-two-translated-half-lines">A sharp interval is the difference of two translated half-lines</h3>
-<p>For <span class="math-inline">\(J=J_k^+=[2^k,2^{k+1})\)</span> or <span class="math-inline">\(J_k^-=[-2^{k+1},-2^k)\)</span>, put <span class="math-inline">\(P_J f=(\mathbf1_J\widehat f)^\vee\)</span>. Can we simply repeat the argument with <span class="math-inline">\(\rho=\mathbf1_J\)</span>? For <span class="math-inline">\(J=[a,b)\)</span> the synthesis kernel is explicit.</p>
+<p><strong>Where direct discretization fails.</strong> For <span class="math-inline">\(J=[a,b)\)</span> let <span class="math-inline">\(c_J=(a+b)/2\)</span> and <span class="math-inline">\(L=|J|^{-1}\)</span>. As in §1, we can factor <span class="math-inline">\(\mathbf1_J=\overline{\widehat a_k}\,\mathbf1_J\)</span> with a smooth annular <span class="math-inline">\(\widehat a_k\)</span> equal to one on <span class="math-inline">\(J\)</span>. Spatial sampling still gives an exact average. But the synthesis kernel and its normalized packet are now</p>
 <div class="math-display">\[
+\begin{aligned}
 \check{\mathbf1_J}(x)
-=\frac{e^{2\pi ibx}-e^{2\pi iax}}{2\pi ix}
-=e^{2\pi ic_Jx}\frac{\sin(\pi|J|x)}{\pi x}.
+ &amp;=\frac{e^{2\pi ibx}-e^{2\pi iax}}{2\pi ix}
+ =e^{2\pi ic_Jx}\frac{\sin(\pi|J|x)}{\pi x},\\
+L^{1/2}\check{\mathbf1_J}(x-y_{I,\beta})
+ &amp;=L^{-1/2}e^{2\pi ic_J(x-y_{I,\beta})}
+ \frac{\sin(\pi(x-y_{I,\beta})/L)}{\pi(x-y_{I,\beta})/L}.
+\end{aligned}
 \]</div>
-<p>Sampling this kernel still gives an exact representation. Its <span class="math-inline">\(1/|x|\)</span> tail, however, leaves us with <span class="math-inline">\(M&#39;=1\)</span> in the summation <span class="math-inline">\(\sum_{k\ge0}2^{-k(M&#39;-1)}\)</span> from §4. This identifies a specific step of the smooth-packet proof that breaks.</p>
-<p>Stein’s way around the difficulty is to insert a smooth cutoff <em>before</em> the sharp projection. Let <span class="math-inline">\(\rho_J\)</span> be a real smooth annular cutoff equal to one on <span class="math-inline">\(J\)</span>, chosen by rescaling fixed cutoffs for the two signs. Write <span class="math-inline">\(\widetilde P_J f=(\rho_J^2\widehat f)^\vee\)</span>. Since <span class="math-inline">\(\mathbf1_J\rho_J^2=\mathbf1_J\)</span>,</p>
+<p>At <span class="math-inline">\(x-y_{I,\beta}=(n+\tfrac12)L\)</span>, the absolute value of the packet is <span class="math-inline">\(L^{-1/2}/(\pi|n+\tfrac12|)\)</span>. Even after demodulation its spatial envelope has only one power of decay. Compare this with the localized square-function proof in §4. For <span class="math-inline">\(y\)</span> away from a top <span class="math-inline">\(I_0\)</span>, set <span class="math-inline">\(D=\operatorname{dist}(y,I_0)/|I_0|\)</span>. At generation <span class="math-inline">\(|I|=2^{-k}|I_0|\)</span>, the ordinary tail estimate sums as</p>
 <div class="math-display">\[
-\mathcal Lf=(P_J f)_J=\mathcal P\mathcal S f,\qquad
-\mathcal S f=(\widetilde P_J f)_J,\qquad
-\mathcal P\big((g_J)_J\big)=(P_Jg_J)_J .
+\sum_{k\ge0}2^k(1+2^kD)^{-M&#39;}
+ \lesssim D^{-M&#39;}\sum_{k\ge0}2^{-k(M&#39;-1)},\qquad M&#39;&gt;1.
 \]</div>
-<p>The smooth factor also has a packet average:</p>
+<p>There are <span class="math-inline">\(2^k\)</span> intervals to pay for at that generation. With the sinc decay <span class="math-inline">\(M&#39;=1\)</span>, the scale sum on the right diverges. The direct representation therefore gives packets outside the hypotheses of the linear theorem. We can still keep the exact cutoff by factoring the operator first.</p>
+<p><strong>Factor out smooth localization.</strong> Choose <span class="math-inline">\(\rho_J\)</span> real, smooth, annular, and equal to one on <span class="math-inline">\(J\)</span>, by rescaling fixed cutoffs on the positive and negative sides. For <span class="math-inline">\(\widetilde P_J f=(\rho_J^2\widehat f)^\vee\)</span>, the identity <span class="math-inline">\(\mathbf1_J\rho_J^2=\mathbf1_J\)</span> gives</p>
+<div class="math-display operator-formula">\[
+\begin{aligned}
+\mathcal L &amp;= \mathcal P\mathcal S,\\
+\mathcal S f&amp;=(\widetilde P_Jf)_J,\qquad
+\mathcal P((g_J)_J)=(P_Jg_J)_J .
+\end{aligned}
+\]</div>
+<p>Thus <span class="math-inline">\(\mathcal S\)</span> puts the same input into smooth bands, and <span class="math-inline">\(\mathcal P\)</span> applies the sharp projection to a different function in each coordinate. The smooth factor has the representation</p>
 <div class="math-display operator-formula">\[
 \begin{aligned}
 \mathcal S f&amp;=\int_0^1\mathcal S_\beta f\,d\beta,
@@ -712,12 +748,17 @@ D_{J,\beta}f&amp;=\sum_{|I|=|J|^{-1}}
   \langle f,\phi_{J,I,\beta}\rangle\phi_{J,I,\beta}.
 \end{aligned}
 \]</div>
-<p>The choice <span class="math-inline">\(\rho_J^2\)</span> lets us use the same packet twice. The signed-sum argument works separately on the positive and negative bands, giving a uniform <span class="math-inline">\(L^p\to L^p(\ell^2)\)</span> estimate for <span class="math-inline">\(\mathcal S_\beta\)</span>. Only the upper estimate is needed here.</p>
-<p>For the sharp factor, let <span class="math-inline">\(R_c\)</span> have symbol <span class="math-inline">\(\mathbf1_{(-\infty,c)}\)</span> and let <span class="math-inline">\(M_cf(x)=e^{2\pi icx}f(x)\)</span>. Up to immaterial endpoints,</p>
+<p>The square <span class="math-inline">\(\rho_J^2\)</span> lets us use the same packet for analysis and synthesis. For each sign separately there is one band per scale, so the randomized sum is again a linear model with <span class="math-inline">\(c_I=\varepsilon_J\)</span> at <span class="math-inline">\(|I|=|J|^{-1}\)</span>. The upper-bound calculation of §7.1 therefore gives <span class="math-inline">\(\sup_\beta\|\mathcal S_\beta f\|_{L^p(\ell^2)}\lesssim_p\|f\|_p\)</span>. It only needs uniform annular support and adaptation for this step.</p>
+<p><strong>Move each jump to zero.</strong> Let <span class="math-inline">\(R_c\)</span> have symbol <span class="math-inline">\(\mathbf1_{(-\infty,c)}\)</span> and let <span class="math-inline">\(M_cf(x)=e^{2\pi icx}f(x)\)</span>. Since <span class="math-inline">\(\widehat{M_cf}(\xi)=\widehat f(\xi-c)\)</span>, we have, up to endpoints,</p>
 <div class="math-display operator-formula">\[
 P_J=R_b-R_a=M_bR_0M_{-b}-M_aR_0M_{-a}.
 \]</div>
-<p>Every endpoint has now been moved to the origin. The single remaining jump admits a smooth dyadic resolution on the negative half-axis. Choose <span class="math-inline">\(\eta\)</span> supported on a compact negative annulus, with <span class="math-inline">\(\sum_k|\eta(2^{-k}\xi)|^2=\mathbf1_{(-\infty,0)}(\xi)\)</span> almost everywhere. Apply the original sampling identity with <span class="math-inline">\(u=\check\eta\)</span> to get</p>
+<p>The symbol of <span class="math-inline">\(R_0\)</span> is smooth away from zero. Take <span class="math-inline">\(\eta\)</span> to be the negative-frequency part of the smooth <span class="math-inline">\(\rho\)</span> from §7.1. The support stays away from zero, and</p>
+<div class="math-display">\[
+\mathbf1_{(-\infty,0)}(\xi)=\sum_k|\eta(2^{-k}\xi)|^2
+\quad\text{a.e.}
+\]</div>
+<p>Apply the sampling identity to each summand with <span class="math-inline">\(u=\check\eta\)</span>. Both packet families may again be taken equal:</p>
 <div class="math-display operator-formula">\[
 \begin{aligned}
 R_0&amp;=\int_0^1U_\gamma\,d\gamma,\qquad
@@ -725,41 +766,58 @@ U_\gamma f=\sum_I\langle f,u_{I,\gamma}\rangle u_{I,\gamma},\\
 u_{I,\gamma}(x)&amp;=|I|^{-1/2}u((x-y_{I,\gamma})/|I|).
 \end{aligned}
 \]</div>
-<p>Every packet here is rapidly decreasing. The jump is recovered by the accumulation of infinitely many smooth scales at zero. For a fixed <span class="math-inline">\(J\)</span>, substituting this representation into <span class="math-inline">\(P_J=R_b-R_a\)</span> solves the scalar problem. The vector estimate requires one more observation.</p>
-<p>For <span class="math-inline">\(G=(g_J)_J\)</span> write <span class="math-inline">\(\mathbf U_\gamma G=(U_\gamma g_J)_J\)</span> and <span class="math-inline">\(\mathbf M_{\boldsymbol c}G=(M_{c_J}g_J)_J\)</span>. Coordinatewise modulation is a pointwise <span class="math-inline">\(\ell^2\)</span> isometry. For the other factor, a second randomization gives the entire vector estimate.</p>
+<p>All the <span class="math-inline">\(u_{I,\gamma}\)</span> are Schwartz packets. The jump comes from the infinitely many smooth annuli accumulating at zero. Moving the packets back to a general endpoint just modulates them:</p>
+<div class="math-display operator-formula">\[
+M_cU_\gamma M_{-c} f=\sum_I
+ \langle f,M_cu_{I,\gamma}\rangle M_cu_{I,\gamma}.
+\]</div>
+<p><strong>Bound the diagonal family.</strong> For <span class="math-inline">\(G=(g_J)_J\)</span> write <span class="math-inline">\(\mathbf U_\gamma G=(U_\gamma g_J)_J\)</span> and <span class="math-inline">\(\mathbf M_{\boldsymbol c}G=(M_{c_J}g_J)_J\)</span>. Coordinatewise modulation preserves <span class="math-inline">\(|G(x)|_{\ell^2}\)</span>. By the linear theorem <span class="math-inline">\(\sup_\gamma\|U_\gamma\|_{p\to p}\lesssim_p1\)</span>, so</p>
 <div class="math-display">\[
 \begin{aligned}
 \|\mathbf U_\gamma G\|_{L^p(\ell^2)}^p
 &amp;\simeq_p\mathbb E_\varepsilon
- \left\|U_\gamma\left(\sum_J\varepsilon_Jg_J\right)\right\|_p^p\\
+  \left\|U_\gamma\left(\sum_J\varepsilon_Jg_J\right)\right\|_p^p\\
 &amp;\lesssim_p\mathbb E_\varepsilon\left\|\sum_J\varepsilon_Jg_J\right\|_p^p
-\simeq_p\|G\|_{L^p(\ell^2)}^p .
+ \simeq_p\|G\|_{L^p(\ell^2)}^p .
 \end{aligned}
 \]</div>
-<p>This is the Marcinkiewicz–Zygmund extension of a single linear operator. The two uses of Khintchine are quite different. In the smooth factor, one input <span class="math-inline">\(f\)</span> meets many operators <span class="math-inline">\(D_{k,\beta}\)</span>, and we need bounds for their <em>signed sums</em>. Here there are many inputs <span class="math-inline">\(g_J\)</span>, and moving every endpoint to zero lets us pull the <em>same</em> <span class="math-inline">\(U_\gamma\)</span> in front of their sum. This is the reason for the modulation calculation.</p>
-<p>Write <span class="math-inline">\(a_J,b_J\)</span> for the endpoints. We have proved uniform estimates for both factors in the exact representation</p>
+<p>This time the random sum combines different inputs, and the same linear operator acts on all of them. That is the Marcinkiewicz–Zygmund argument. The earlier random sum combined different operators acting on one input and required uniform bounds for their signed sums. A uniform scalar estimate for each <span class="math-inline">\(P_J\)</span> alone would not justify the diagonal estimate.</p>
+<p>With <span class="math-inline">\(a_J,b_J\)</span> the left and right endpoints and <span class="math-inline">\(\boldsymbol a,\boldsymbol b\)</span> their arrays, the two factors combine as</p>
 <div class="math-display operator-formula">\[
 \begin{aligned}
 \mathcal P_\gamma^{\mathrm{disc}}
  &amp;=\mathbf M_{\boldsymbol b}\mathbf U_\gamma\mathbf M_{-\boldsymbol b}
-  -\mathbf M_{\boldsymbol a}\mathbf U_\gamma\mathbf M_{-\boldsymbol a},\\
-\mathcal Lf
- &amp;=\int_0^1\!\int_0^1
-       \mathcal P_\gamma^{\mathrm{disc}}\mathcal S_\beta f\,d\beta\,d\gamma .
+   -\mathbf M_{\boldsymbol a}\mathbf U_\gamma\mathbf M_{-\boldsymbol a},\\
+\mathcal P&amp;=\int_0^1\mathcal P_\gamma^{\mathrm{disc}}\,d\gamma,\qquad
+\mathcal Lf=\int_0^1\!\int_0^1
+  \mathcal P_\gamma^{\mathrm{disc}}\mathcal S_\beta f\,d\beta\,d\gamma .
 \end{aligned}
 \]</div>
-<p>One may start with finitely many coordinates in <span class="math-inline">\(L^2\)</span>, where Bessel gives strong convergence of the packet sums. Minkowski then gives the <span class="math-inline">\(L^p(\ell^2)\)</span> upper bound uniformly under truncation. The lower bound follows from disjointness of the sharp frequency intervals. Start with Schwartz functions <span class="math-inline">\(f,h\)</span> and use</p>
-<div class="math-display">\[
-\langle f,h\rangle=\sum_J\langle P_Jf,P_Jh\rangle,\qquad
-|\langle f,h\rangle|\lesssim_p\|\mathcal Lf\|_{L^p(\ell^2)}\|h\|_{p&#39;} .
+<p><strong>Recover the two-sided estimate.</strong> The representations can first be read for finitely many <span class="math-inline">\(J\)</span> on <span class="math-inline">\(L^2\)</span>, where Bessel gives strong convergence of the packet sums. The estimate for <span class="math-inline">\(\mathbf U_\gamma\)</span> and modulation isometry give <span class="math-inline">\(\|\mathcal P_\gamma^{\mathrm{disc}}G\|_{L^p(\ell^2)}\lesssim_p\|G\|_{L^p(\ell^2)}\)</span>. Consequently,</p>
+<div class="math-display operator-formula">\[
+\|\mathcal L f\|_{L^p(\ell^2)}
+ \le \int_0^1\!\int_0^1
+ \|\mathcal P_\gamma^{\mathrm{disc}}\mathcal S_\beta f\|_{L^p(\ell^2)}\,d\beta\,d\gamma
+ \lesssim_p\|f\|_p.
 \]</div>
-<p>Thus, by duality and density,</p>
+<p>The estimates are uniform in the finite set of bands. For the reverse bound, the sharp bands partition the frequency axis up to a null set and <span class="math-inline">\(P_J\)</span> are orthogonal projections on <span class="math-inline">\(L^2\)</span>. Hence</p>
 <div class="math-display">\[
-\boxed{\left\|\left(\sum_J|P_Jf|^2\right)^{1/2}\right\|_p
-       \simeq_p\|f\|_p,\qquad 1&lt;p&lt;\infty.}
+|\langle f,h\rangle|
+ =\left|\sum_J\langle P_J f,P_J h\rangle\right|
+ \le\|\mathcal L f\|_{L^p(\ell^2)}\|\mathcal L h\|_{L^{p&#39;}(\ell^2)}
+ \lesssim_p\|\mathcal L f\|_{L^p(\ell^2)}\|h\|_{p&#39;}.
 \]</div>
-<p>Stein’s Chapter IV, Theorem 4′ obtains the diagonal interval-projection estimate from the Hilbert-space-valued Hilbert transform and modulations. Theorem 5 then puts it together with smooth localization and duality. In the calculation above the diagonal estimate also works for arbitrary endpoint pairs. It is the <em>other</em> factor, <span class="math-inline">\(f\mapsto(\widetilde P_J f)_J\)</span>, that uses the dyadic arrangement. Keeping these two facts separate makes the role of the intervals particularly clear.</p>
-<p>I started with a multiplier for which <span class="math-inline">\(|I|\)</span> determines the frequency scale. BHT showed why one sometimes has to recover that relation inside a tree, and Carleson showed what changes when a graph selects the frequencies. The sharp square function brings me back to the simplest model with one further lesson. Faced with a sinc kernel, I would initially have tried to improve its spatial estimate. The identity <span class="math-inline">\(P_J=M_bR_0M_{-b}-M_aR_0M_{-a}\)</span> explains why that effort would miss the point. Each endpoint can be built from the very same smooth packets as in §1, once we put the origin in the right place.</p>
+<p>This gives the lower bound by duality. The diagonal estimate for <span class="math-inline">\(\mathcal P\)</span> allows arbitrary interval endpoints. The proof uses the dyadic arrangement to bound the smooth localization <span class="math-inline">\(\mathcal S\)</span> on a common input. This is also the division of labor in Stein, Chapter IV, Theorems 4′ and 5. Stein obtains the diagonal estimate through the Hilbert transform acting on Hilbert-space-valued functions and obtains smooth localization from randomized multipliers. Here both factors come from the discrete linear theorem.</p>
+<h2 id="summary">8. Summary</h2>
+<p>The multiplier calculation gives an exact representation and leaves a separate estimate to prove:</p>
+<div class="math-display">\[
+T_m=\int_0^1T_\beta^{\mathrm{disc}}\,d\beta,
+\qquad
+\sup_\beta\|T_\beta^{\mathrm{disc}} f\|_p\lesssim_p\|f\|_p.
+\]</div>
+<p>For the linear model, frequency overlap across scales and spatial decay within each scale give the two Bessel estimates behind <span class="math-inline">\(L^2\)</span>. At the weak endpoint the local square function controls size, stopping times control the total length of the selected tops, and decay toward the testing set makes the distance layers summable. The model theorem then applies to new packet families, including signed sums that never had to come from a fixed multiplier.</p>
+<p>The paraproduct uses two lacunary slots globally. BHT recovers two such slots on a rank-one tree and needs almost orthogonality across selected trees. In Carleson’s model the factor <span class="math-inline">\(\mathbf1_{\omega_{P_2}}(N(x))\)</span> couples the spatial point to the chosen frequency, so the proof also needs a density estimate.</p>
+<p>Littlewood–Paley theory brings the same question back to the linear case. Smooth cutoffs can be sampled directly. A sharp interval has two jumps and direct sampling gives sinc tails. Inserting <span class="math-inline">\(\widetilde P_J\)</span> and translating each endpoint to zero gives a different representation of the same projection using only smooth packets. For me this is the payoff of keeping representation and boundedness separate. Once we know which discrete models we can estimate, we can use that knowledge to choose a better representation of the operator we started with.</p>
 <hr />
 <p><strong>Reading references.</strong> C. Muscalu and W. Schlag, <em>Classical and Multilinear Harmonic Analysis</em>, Vol. I, §§7.1–7.2 and §§8.1–8.2 (kernel estimates, Mikhlin, smooth Littlewood–Paley), and Vol. II, §1.4 (wave packets), §§2.1–2.13 (paraproducts, size and energy, fractional derivatives, Coifman–Meyer), §§6.1–6.9 (BHT), and §§7.2–7.9 (Carleson). For the comparison at the end, E. M. Stein, <em>Singular Integrals and Differentiability Properties of Functions</em>, Chapter IV, §§3–5, especially Theorem 4′ and the proof of Theorem 5 in §5.3.2.</p>
       </div>
