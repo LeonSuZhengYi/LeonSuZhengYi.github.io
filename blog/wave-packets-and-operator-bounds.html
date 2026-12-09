@@ -809,15 +809,35 @@ M_cU_\gamma M_{-c} f=\sum_I
 \]</div>
 <p>This gives the lower bound by duality. The diagonal estimate for <span class="math-inline">\(\mathcal P\)</span> allows arbitrary interval endpoints. The proof uses the dyadic arrangement to bound the smooth localization <span class="math-inline">\(\mathcal S\)</span> on a common input. This is also the division of labor in Stein, Chapter IV, Theorems 4′ and 5. Stein obtains the diagonal estimate through the Hilbert transform acting on Hilbert-space-valued functions and obtains smooth localization from randomized multipliers. Here both factors come from the discrete linear theorem.</p>
 <h2 id="summary">8. Summary</h2>
-<p>The multiplier calculation gives an exact representation and leaves a separate estimate to prove:</p>
-<div class="math-display">\[
-T_m=\int_0^1T_\beta^{\mathrm{disc}}\,d\beta,
-\qquad
-\sup_\beta\|T_\beta^{\mathrm{disc}} f\|_p\lesssim_p\|f\|_p.
+<p>The same Mikhlin multiplier gives a way to compare the two proofs. Start with the same annular pieces <span class="math-inline">\(m_k\)</span> from §1. Calderón–Zygmund theory adds their kernels in the spatial variable. The packet proof keeps a separate family of coefficients at each scale:</p>
+<div class="math-display operator-formula">\[
+\begin{aligned}
+K_N(x)&amp;=\sum_{|k|\le N}\check m_k(x),\\
+T_m f&amp;=\int_0^1 T_\beta^{\mathrm{disc}}f\,d\beta,\qquad
+T_\beta^{\mathrm{disc}}f
+ =\sum_{I\in\mathcal D}\langle f,\phi_{I,\beta}\rangle\psi_{I,\beta}.
+\end{aligned}
 \]</div>
-<p>For the linear model, frequency overlap across scales and spatial decay within each scale give the two Bessel estimates behind <span class="math-inline">\(L^2\)</span>. At the weak endpoint the local square function controls size, stopping times control the total length of the selected tops, and decay toward the testing set makes the distance layers summable. The model theorem then applies to new packet families, including signed sums that never had to come from a fixed multiplier.</p>
-<p>The paraproduct uses two lacunary slots globally. BHT recovers two such slots on a rank-one tree and needs almost orthogonality across selected trees. In Carleson’s model the factor <span class="math-inline">\(\mathbf1_{\omega_{P_2}}(N(x))\)</span> couples the spatial point to the chosen frequency, so the proof also needs a density estimate.</p>
-<p>Littlewood–Paley theory brings the same question back to the linear case. Smooth cutoffs can be sampled directly. A sharp interval has two jumps and direct sampling gives sinc tails. Inserting <span class="math-inline">\(\widetilde P_J\)</span> and translating each endpoint to zero gives a different representation of the same projection using only smooth packets. For me this is the payoff of keeping representation and boundedness separate. Once we know which discrete models we can estimate, we can use that knowledge to choose a better representation of the operator we started with.</p>
+<p><strong>The Calderón–Zygmund route.</strong> For the truncated multiplier, decay of the rescaled kernels gives <span class="math-inline">\(|K_N(x)|\lesssim |x|^{-1}\)</span> and <span class="math-inline">\(|K_N&#39;(x)|\lesssim |x|^{-2}\)</span> away from zero, uniformly in <span class="math-inline">\(N\)</span>. Plancherel supplies the <span class="math-inline">\(L^2\)</span> bound. In the weak <span class="math-inline">\((1,1)\)</span> proof, the bad piece <span class="math-inline">\(b_J\)</span> has mean zero on <span class="math-inline">\(J\)</span>, so far from <span class="math-inline">\(J\)</span>,</p>
+<div class="math-display">\[
+\begin{aligned}
+(K_N*b_J)(x)
+ &amp;=\int_J\big[K_N(x-y)-K_N(x-c_J)\big]b_J(y)\,dy,\\
+|(K_N*b_J)(x)|
+ &amp;\lesssim\frac{|J|}{|x-c_J|^2}\,\|b_J\|_1
+ \qquad (x\notin 2J).
+\end{aligned}
+\]</div>
+<p>Here <span class="math-inline">\(c_J\)</span> is the center of <span class="math-inline">\(J\)</span>. Integrating the last bound outside <span class="math-inline">\(2J\)</span> costs <span class="math-inline">\(\lesssim\|b_J\|_1\)</span>. The kernel estimates have already absorbed the sum over frequencies. Spatial smoothness and cancellation are the information the endpoint proof needs.</p>
+<p><strong>The time-frequency route.</strong> Keep track of the individual packets and estimate their coefficient form. For the linear model, frequency overlap across scales and spatial separation within a scale give <span class="math-inline">\(L^2\)</span>. At the weak endpoint, the local square function controls the size of a cluster of coefficients. A stopping time controls the total length of the selected tops. The same two questions recur for the more complicated models: how large can the form be on one tree, and how many such trees can occur? For instance, the paraproduct estimate in §5 has the form</p>
+<div class="math-display">\[
+\sum_{P\in T}|I_P|\prod_{j=1}^3|u_{P,j}|
+ \lesssim |I_T| S_1 S_2 S_3.
+\]</div>
+<p>One supremum and two square sums give the bound on a tree. Energy controls the packing of trees when we add these bounds.</p>
+<p>The bilinear Hilbert transform makes the reason for keeping frequency positions visible. Its symbol jumps along <span class="math-inline">\(\xi_1=\xi_2\)</span>. A common modulation <span class="math-inline">\(M_c\)</span> shifts both inputs along this line and preserves their distance from it. Thus at one scale there can be many frequency positions, all with the same distance to the singularity. The tri-tile records which three bands interact, and rank one lets us recover two lacunary slots on each tree. For Carleson’s operator the additional question is which tiles are active at each <span class="math-inline">\(x\)</span>. The factor <span class="math-inline">\(\mathbf1_{\omega_{P_2}}(N(x))\)</span> records that choice, and the tree estimate uses a density bound for it.</p>
+<p>I think of these as two ways to organize a proof of boundedness. Both use cancellation, decay, and orthogonality. Kernel theory uses these properties to control a spatial kernel after the frequency pieces have been summed. Time-frequency analysis keeps frequency interactions explicit until it has enough information to sum the coefficient form. The linear multiplier lies in the overlap, which is why it is a useful first example of the packet proof.</p>
+<p>Sharp Littlewood–Paley gives one more reason to care about the representation. Direct sampling gives sinc packets with insufficient decay for our linear model. After inserting a smooth localization and moving each endpoint to zero, we can build the same sharp projection from smooth packets. The choice of representation determines which boundedness theorem we can use.</p>
 <hr />
 <p><strong>Reading references.</strong> C. Muscalu and W. Schlag, <em>Classical and Multilinear Harmonic Analysis</em>, Vol. I, §§7.1–7.2 and §§8.1–8.2 (kernel estimates, Mikhlin, smooth Littlewood–Paley), and Vol. II, §1.4 (wave packets), §§2.1–2.13 (paraproducts, size and energy, fractional derivatives, Coifman–Meyer), §§6.1–6.9 (BHT), and §§7.2–7.9 (Carleson). For the comparison at the end, E. M. Stein, <em>Singular Integrals and Differentiability Properties of Functions</em>, Chapter IV, §§3–5, especially Theorem 4′ and the proof of Theorem 5 in §5.3.2.</p>
       </div>

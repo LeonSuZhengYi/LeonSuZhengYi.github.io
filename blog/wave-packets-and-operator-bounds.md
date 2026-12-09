@@ -961,19 +961,45 @@ This gives the lower bound by duality. The diagonal estimate for $\mathcal P$ al
 
 ## 8. Summary
 
-The multiplier calculation gives an exact representation and leaves a separate estimate to prove:
+The same Mikhlin multiplier gives a way to compare the two proofs. Start with the same annular pieces $m_k$ from §1. Calderón–Zygmund theory adds their kernels in the spatial variable. The packet proof keeps a separate family of coefficients at each scale:
 
 $$
-T_m=\int_0^1T_\beta^{\mathrm{disc}}\,d\beta,
-\qquad
-\sup_\beta\|T_\beta^{\mathrm{disc}} f\|_p\lesssim_p\|f\|_p.
+\begin{aligned}
+K_N(x)&=\sum_{|k|\le N}\check m_k(x),\\
+T_m f&=\int_0^1 T_\beta^{\mathrm{disc}}f\,d\beta,\qquad
+T_\beta^{\mathrm{disc}}f
+ =\sum_{I\in\mathcal D}\langle f,\phi_{I,\beta}\rangle\psi_{I,\beta}.
+\end{aligned}
 $$
 
-For the linear model, frequency overlap across scales and spatial decay within each scale give the two Bessel estimates behind $L^2$. At the weak endpoint the local square function controls size, stopping times control the total length of the selected tops, and decay toward the testing set makes the distance layers summable. The model theorem then applies to new packet families, including signed sums that never had to come from a fixed multiplier.
+**The Calderón–Zygmund route.** For the truncated multiplier, decay of the rescaled kernels gives $|K_N(x)|\lesssim |x|^{-1}$ and $|K_N'(x)|\lesssim |x|^{-2}$ away from zero, uniformly in $N$. Plancherel supplies the $L^2$ bound. In the weak $(1,1)$ proof, the bad piece $b_J$ has mean zero on $J$, so far from $J$,
 
-The paraproduct uses two lacunary slots globally. BHT recovers two such slots on a rank-one tree and needs almost orthogonality across selected trees. In Carleson's model the factor $\mathbf1_{\omega_{P_2}}(N(x))$ couples the spatial point to the chosen frequency, so the proof also needs a density estimate.
+$$
+\begin{aligned}
+(K_N*b_J)(x)
+ &=\int_J\big[K_N(x-y)-K_N(x-c_J)\big]b_J(y)\,dy,\\
+|(K_N*b_J)(x)|
+ &\lesssim\frac{|J|}{|x-c_J|^2}\,\|b_J\|_1
+ \qquad (x\notin 2J).
+\end{aligned}
+$$
 
-Littlewood–Paley theory brings the same question back to the linear case. Smooth cutoffs can be sampled directly. A sharp interval has two jumps and direct sampling gives sinc tails. Inserting $\widetilde P_J$ and translating each endpoint to zero gives a different representation of the same projection using only smooth packets. For me this is the payoff of keeping representation and boundedness separate. Once we know which discrete models we can estimate, we can use that knowledge to choose a better representation of the operator we started with.
+Here $c_J$ is the center of $J$. Integrating the last bound outside $2J$ costs $\lesssim\|b_J\|_1$. The kernel estimates have already absorbed the sum over frequencies. Spatial smoothness and cancellation are the information the endpoint proof needs.
+
+**The time-frequency route.** Keep track of the individual packets and estimate their coefficient form. For the linear model, frequency overlap across scales and spatial separation within a scale give $L^2$. At the weak endpoint, the local square function controls the size of a cluster of coefficients. A stopping time controls the total length of the selected tops. The same two questions recur for the more complicated models: how large can the form be on one tree, and how many such trees can occur? For instance, the paraproduct estimate in §5 has the form
+
+$$
+\sum_{P\in T}|I_P|\prod_{j=1}^3|u_{P,j}|
+ \lesssim |I_T| S_1 S_2 S_3.
+$$
+
+One supremum and two square sums give the bound on a tree. Energy controls the packing of trees when we add these bounds.
+
+The bilinear Hilbert transform makes the reason for keeping frequency positions visible. Its symbol jumps along $\xi_1=\xi_2$. A common modulation $M_c$ shifts both inputs along this line and preserves their distance from it. Thus at one scale there can be many frequency positions, all with the same distance to the singularity. The tri-tile records which three bands interact, and rank one lets us recover two lacunary slots on each tree. For Carleson's operator the additional question is which tiles are active at each $x$. The factor $\mathbf1_{\omega_{P_2}}(N(x))$ records that choice, and the tree estimate uses a density bound for it.
+
+I think of these as two ways to organize a proof of boundedness. Both use cancellation, decay, and orthogonality. Kernel theory uses these properties to control a spatial kernel after the frequency pieces have been summed. Time-frequency analysis keeps frequency interactions explicit until it has enough information to sum the coefficient form. The linear multiplier lies in the overlap, which is why it is a useful first example of the packet proof.
+
+Sharp Littlewood–Paley gives one more reason to care about the representation. Direct sampling gives sinc packets with insufficient decay for our linear model. After inserting a smooth localization and moving each endpoint to zero, we can build the same sharp projection from smooth packets. The choice of representation determines which boundedness theorem we can use.
 
 ---
 
