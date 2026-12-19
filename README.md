@@ -1,13 +1,16 @@
 # Zhengyi Su — academic website
 
-A dependency-free static website: HTML, CSS, and the original portrait. No build step, JavaScript, external fonts, or framework is required.
+Static HTML and CSS with locally hosted Source Sans 3 and EB Garamond fonts.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root for a local preview.
+No site build is needed. JavaScript adds the theme switcher, figure viewer and article outlines.
+Math notes load MathJax from jsDelivr.
 
 Live site: https://leonsuzhengyi.github.io/
 
 ## GitHub Pages
 
 1. Create a repository named `<your-username>.github.io` in your GitHub account.
-2. Upload the contents of this folder to the repository root, including `index.html`, `papers.html`, `styles.css`, `assets/`, and `.nojekyll`.
+2. Publish the repository contents, including the site scripts, `assets/`, `blog/`, and `.nojekyll`.
 3. In **Settings → Pages**, choose **Deploy from a branch**, then **main / (root)** and save.
 4. GitHub will show the live address `https://<your-username>.github.io/` after deployment completes.
 
@@ -17,10 +20,14 @@ Relative links also support deployment beneath a project path. No account name o
 
 - `index.html`: profile, biography, news, and recent papers.
 - `papers.html`: the complete papers list. Update both pages when changing a paper.
-- `styles.css`: typography, spacing, colors, and mobile layout.
-- `assets/portrait.jpg`: unmodified user-provided IMG_0361.jpg. Cropping is controlled only by CSS.
+- `blog.html` lists the notes in `blog/`.
+- `styles.css` controls typography, colors, layouts and the display of `assets/portrait.jpg`.
+- `theme.js`, `figures.js` and `article-toc.js` enhance the static pages.
 
 ## Content provenance
+
+`assets/stagewise-geometry-fig2.png` shows Figure 2 from page 10 of the particle dynamics preprint. The list thumbnail shows only the convex hull diagram in panel (b).
+`assets/cfg-mp-cat.jpg` and `assets/cfg-mp-robot.jpg` show rows 2 and 3 of Figure 13 from page 25 of the ICML manuscript. The columns retain the original CFG, CFG-MP and CFG-MP+ order.
 
 The Stein reading note is maintained in `blog/singular-integrals-elliptic-estimates.md`.
 After editing it, install `mistune` with `python3 -m pip install mistune` and run
@@ -31,6 +38,4 @@ The topology reading note is maintained in `blog/topology-before-distributions.m
 Run `python3 scripts/build_topology_blog.py` to regenerate its HTML using the same
 article layout, mathematical rendering, and nested outline as the Stein note.
 
-Profile and publication status follow the user's supplied information. The September 2026 preprint links to arXiv:2609.06947. The ICML manuscript in the project identifies the official CFG-MP repository, whose README provides arXiv:2601.21892. The ICML news item uses only the year because an acceptance month was not established. No unverified email, CV, Scholar link, or JMLR acceptance claim is included.
-
-Visual structure follows the supplied Yuepeng Yang homepage reference, with original markup, a white background, and a taller portrait.
+Profile and publication status follow the supplied information. The particle dynamics paper is listed as a preprint.

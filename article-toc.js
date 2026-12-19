@@ -162,7 +162,7 @@
         group.item.classList.toggle("is-current-section", index === activeGroup));
       activeEntry = current;
     }
-    if (nested && (entryChanged || groupChanged || outlineNeedsReveal)) {
+    if (nested && (entryChanged || groupChanged || outlineNeedsReveal) && toc.getClientRects().length) {
       reveal(current.link.getClientRects().length ? current.link : groups[activeGroup].link);
     }
     outlineNeedsReveal = false;
@@ -202,6 +202,37 @@
     outlineNeedsReveal = true;
     schedule();
   }, { passive: true });
+
+  const compact = window.matchMedia("(max-width: 960px)");
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "toc-trigger";
+  trigger.innerHTML = 'Contents<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (!toc.id) toc.id = "article-outline";
+  trigger.setAttribute("aria-controls", toc.id);
+  trigger.setAttribute("aria-expanded", "false");
+  toc.before(trigger);
+
+  const isOpen = () => trigger.getAttribute("aria-expanded") === "true";
+  const close = () => trigger.setAttribute("aria-expanded", "false");
+  trigger.addEventListener("click", () => {
+    if (isOpen()) return close();
+    trigger.setAttribute("aria-expanded", "true");
+    if (nested) expand(activeGroup);
+    reveal(activeEntry.link);
+  });
+  const closeOutside = (event) => {
+    if (isOpen() && !toc.parentElement.contains(event.target)) close();
+  };
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !isOpen()) return;
+    close();
+    trigger.focus({ preventScroll: true });
+  });
+  compact.addEventListener("change", close);
+
   // Keep the chosen section open while the page moves past other sections.
   const goTo = (entry) => {
     navigationTarget = entry;
@@ -211,14 +242,19 @@
     if (reducedMotion.matches) finishNavigation();
     else armNavigationEnd();
   };
-  if (nested) {
-    entries.forEach((entry) => entry.link.addEventListener("click", (event) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      if (location.hash !== entry.link.hash) history.pushState(history.state, "", entry.link.hash);
-      goTo(entry);
-    }));
-  }
+  entries.forEach((entry) => entry.link.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (isOpen()) {
+      close();
+      // Continue keyboard navigation at the selected heading, outside the hidden outline.
+      if (!entry.heading.hasAttribute("tabindex")) entry.heading.tabIndex = -1;
+      entry.heading.focus({ preventScroll: true });
+    }
+    if (!nested) return;
+    event.preventDefault();
+    if (location.hash !== entry.link.hash) history.pushState(history.state, "", entry.link.hash);
+    goTo(entry);
+  }));
   const followFragment = () => {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { id = ""; }
