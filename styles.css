@@ -429,10 +429,45 @@ button { font: inherit; border: 0; padding: 0; background: none; color: inherit;
 .post-body hr + h2 { margin-top: 0; }
 .post-body code { font-size: .9em; background: var(--soft); padding: .08em .28em; border-radius: 3px; }
 .table-scroll, .math-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
-.table-scroll { margin: 1.4em 0; }
-.post-body table { width: 100%; border-collapse: collapse; font-size: .9em; line-height: 1.55; }
+/* Let the table scroll as a unit instead of splitting words or formulas. */
+.table-scroll {
+  margin: 1.4em 0;
+  overflow-wrap: normal;
+  container-type: inline-size;
+}
+.post-body table {
+  width: 100%;
+  min-width: 28em;
+  border-spacing: 0;
+  font-size: .9em;
+  line-height: 1.55;
+}
+.post-body table:has(th:nth-child(4)) { min-width: 40em; }
 .post-body th, .post-body td { padding: .6em .7em; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .post-body th { color: var(--ink); background: var(--soft); }
+
+/* Keep the model visible while swiping if a full formula still fits beside it. */
+.table-scroll:has(> .model-table) { scroll-snap-type: x proximity; }
+@container (18.75em <= width < 36em) {
+  .model-table { --model-width: min(8.5em, 100cqi - 13.75em); }
+  .model-table th:first-child {
+    width: var(--model-width);
+    min-width: var(--model-width);
+  }
+  .model-table th:not(:first-child) {
+    scroll-snap-align: start;
+    scroll-margin-inline-start: var(--model-width);
+  }
+  .model-table th:nth-child(n+3) { min-width: min(100cqi - var(--model-width), 16em); }
+  .model-table td:first-child { background: var(--paper); }
+  .model-table tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow: 1px 0 var(--line);
+  }
+}
+
 .post-body .operator-formula {
   margin: 1.2em 0;
   padding: 0 .6em;
@@ -451,6 +486,11 @@ mjx-container[jax="CHTML"][display="true"] { overflow-x: auto; overflow-y: hidde
   padding-block: .35em;
   margin-block: -.35em;
   vertical-align: middle;
+}
+
+.post-body table mjx-container[jax="CHTML"]:not([display="true"]) {
+  max-width: none;
+  overflow: visible;
 }
 
 /* Article outline */
