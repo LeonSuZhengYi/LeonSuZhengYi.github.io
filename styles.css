@@ -523,6 +523,24 @@ mjx-container[jax="CHTML"][display="true"] { overflow-x: auto; overflow-y: hidde
   }
 }
 
+@media (min-width: 961px) {
+  .bio p, .news-item p {
+    text-align: justify;
+    text-align-last: start;
+  }
+
+  /* Size paper titles to their column to keep word spacing even. */
+  .paper-item > article { container-type: inline-size; }
+  @container (min-width: 540px) {
+    .paper-title {
+      font-size: 4.48cqi;
+      text-wrap: pretty;
+      text-align: justify;
+      text-align-last: start;
+    }
+  }
+}
+
 @media (max-width: 960px) {
   :root { --gutter: 5vw; }
   .intro { grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr); }
