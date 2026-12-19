@@ -45,7 +45,7 @@ page = r'''<!doctype html>
   <title>__TITLE__ | Zhengyi Su</title>
   <meta name="description" content="__DESCRIPTION__">
   <script src="../theme.js"></script>
-  <link rel="stylesheet" href="../styles.css?v=20261219-6">
+  <link rel="stylesheet" href="../styles.css?v=20261219-8">
   <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}};</script>
   <script defer src="../article-toc.js?v=20261219"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
