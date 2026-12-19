@@ -306,6 +306,7 @@ button { font: inherit; border: 0; padding: 0; background: none; color: inherit;
   column-gap: 4%;
   padding-block: 28px;
 }
+.paper-item > article { container-type: inline-size; }
 .paper-item + .paper-item { border-top: 1px solid var(--line); }
 .paper-figure { display: block; width: min(100%, 250px); justify-self: center; cursor: zoom-in; }
 .paper-figure:hover { text-decoration: none; }
@@ -340,7 +341,9 @@ button { font: inherit; border: 0; padding: 0; background: none; color: inherit;
 .figure-viewer .figure-caption { display: flex; align-items: center; gap: 16px; margin-top: 12px; font-size: 16px; }
 .figure-viewer button { margin-left: auto; font-size: 26px; min-width: 44px; }
 .term { white-space: nowrap; }
-.paper-title { font-size: 27px; line-height: 1.13; letter-spacing: -.01em; }
+/* Justify full lines only, keeping short final lines at natural spacing. */
+.bio p, .news-item p, .paper-title { text-align: justify; text-align-last: start; }
+.paper-title { font-size: 27px; line-height: 1.13; letter-spacing: -.01em; text-wrap: pretty; }
 .paper-title a, .post-item h2 a { color: inherit; }
 .paper-title a:hover, .post-item h2 a:hover { color: var(--blue); text-decoration: none; }
 .authors { margin-top: 8px; font-size: 17px; }
@@ -523,25 +526,13 @@ mjx-container[jax="CHTML"][display="true"] { overflow-x: auto; overflow-y: hidde
   }
 }
 
-@media (min-width: 961px) {
-  .bio p, .news-item p {
-    text-align: justify;
-    text-align-last: start;
-  }
-
-  /* Size paper titles to their column to keep word spacing even. */
-  .paper-item > article { container-type: inline-size; }
-  @container (min-width: 540px) {
-    .paper-title {
-      font-size: 4.48cqi;
-      text-wrap: pretty;
-      text-align: justify;
-      text-align-last: start;
-    }
-  }
-}
-
 @media (max-width: 960px) {
+  .bio p, .news-item p {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+  .bio p, .news-item p, .paper-title { text-wrap: wrap; }
   :root { --gutter: 5vw; }
   .intro { grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr); }
   .affiliation span { display: block; }
@@ -649,7 +640,6 @@ mjx-container[jax="CHTML"][display="true"] { overflow-x: auto; overflow-y: hidde
   .paper-figure { margin: 0 auto 20px; }
   .method-labels { font-size: 12px; }
   .figure-viewer { padding: 12px; }
-  .paper-title { text-wrap: pretty; }
   .paper-links { gap: 24px; }
   .paper-links a, .profile-links a { min-height: 42px; }
   .post-header { padding-bottom: 18px; }
@@ -665,6 +655,12 @@ mjx-container[jax="CHTML"][display="true"] { overflow-x: auto; overflow-y: hidde
   .section-head { gap: 10px; }
   .section-head h2 { font-size: 26px; }
 }
+
+/* Match the title size to its text column on both stacked and side-by-side layouts. */
+@container (width < 400px) { .paper-title { font-size: 6.29cqi; } }
+@container (400px <= width < 500px) { .paper-title { font-size: 5.62cqi; } }
+@container (width >= 500px) { .paper-title { font-size: 4.48cqi; } }
+
 @media print {
   body { background: white; }
   .topbar, .skip-link, .article-toc, .site-footer, .article-layout::before { display: none; }
