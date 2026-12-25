@@ -321,9 +321,10 @@ button { font: inherit; border: 0; padding: 0; background: none; color: inherit;
   margin-bottom: 5px;
 }
 .method-labels ~ img + img { margin-top: 3px; }
+.paper-figure picture, .figure-viewer picture { display: block; }
 .paper-figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
 @media screen {
-  :root[data-theme=light] .paper-figure img:only-child { mix-blend-mode: multiply; }
+  :root[data-theme=light] .paper-figure picture { mix-blend-mode: multiply; }
 }
 .figure-viewer {
   background: var(--paper);
@@ -335,7 +336,11 @@ button { font: inherit; border: 0; padding: 0; background: none; color: inherit;
 }
 .figure-viewer::backdrop { background: rgb(9 17 34 / 65%); }
 .figure-viewer .figure-content { width: min(82vw, 100vh, 900px); max-width: 100%; }
-.figure-viewer .figure-content:has(.stagewise) { width: min(88vw, 155vh, 1120px); }
+.figure-viewer .figure-content:has(> picture) {
+  /* Fit the 15:13 plot above the caption, including in landscape. */
+  width: min(88vw, calc((100dvh - 132px) * 15 / 13), 1080px);
+  margin-inline: auto;
+}
 .figure-viewer img { display: block; width: 100%; height: auto; }
 .figure-viewer .method-labels { font-size: clamp(13px, 2.5vw, 17px); margin-bottom: 8px; }
 .figure-viewer .figure-caption { display: flex; align-items: center; gap: 16px; margin-top: 12px; font-size: 16px; }

@@ -12,19 +12,12 @@ if (window.HTMLDialogElement) {
       event.preventDefault();
       const content = viewer.querySelector(".figure-content");
       content.replaceChildren(...Array.from(link.children, child => child.cloneNode(true)));
-      // The preview shows panel (b). Open the entire three-panel figure with its caption.
-      const thumbnail = content.querySelector(".stagewise");
       const fullSize = viewer.querySelector(".figure-caption a");
-      fullSize.hidden = !thumbnail;
-      if (thumbnail) {
-        thumbnail.removeAttribute("height");
-        thumbnail.alt = "Figure 2. Early mean ball, data convex hull and final local cluster along the unconditional trajectory.";
-        thumbnail.src = link.href;
-        fullSize.href = link.href;
-      }
+      fullSize.hidden = link.querySelectorAll("img").length !== 1;
+      if (!fullSize.hidden) fullSize.href = link.href;
       const caption = link.getAttribute("aria-label").replace(/^Enlarge /, "");
       viewer.setAttribute("aria-label", caption);
-      viewer.querySelector("p").textContent = thumbnail ? "Figure 2" : caption;
+      viewer.querySelector("p").textContent = caption;
       viewer.showModal();
     });
   });

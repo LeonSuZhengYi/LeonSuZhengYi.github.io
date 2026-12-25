@@ -26,7 +26,7 @@ Relative links also support deployment beneath a project path. No account name o
 
 ## Content provenance
 
-`assets/stagewise-geometry-fig2.png` shows Figure 2 from page 10 of the particle dynamics preprint. The list thumbnail shows only the convex hull diagram in panel (b).
+`assets/local-cluster.svg` reproduces the left plot on slide 17 of the UESTC particle dynamics talk. It embeds the original plot and animates the five Euler trajectories and moving neighborhoods on the same nine-second loop.
 `assets/cfg-mp-cat.jpg` and `assets/cfg-mp-robot.jpg` show rows 2 and 3 of Figure 13 from page 25 of the ICML manuscript. The columns retain the original CFG, CFG-MP and CFG-MP+ order.
 
 The Stein reading note is maintained in `blog/singular-integrals-elliptic-estimates.md`.
